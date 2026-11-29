@@ -123,9 +123,10 @@ const POSTS = [
     title: "MOD HÀNH ĐỘNG FFVN - Thỏ Lắc Hông sang Luyện Võ VIP",
     char: "Hành động: Thỏ Lắc Hông → Luyện Võ VIP",
     date: "28/11/2026",
-    versions: ["ADR FFVN", "iOS FFVN"],
-    android: { "ADR FFVN": "https://www.mediafire.com/file/2vi33z9dsyg0j70/ADR+FFVN+AND+IOS+FFVN+.zip/file" },
-    ios: { "iOS FFVN": "https://www.mediafire.com/file/2vi33z9dsyg0j70/ADR+FFVN+AND+IOS+FFVN+.zip/file" }
+    img: "img-hd1.jpg",
+    versions: ["FFVN"],
+    android: { "FFVN": "https://www.mediafire.com/file/2vi33z9dsyg0j70/ADR+FFVN+AND+IOS+FFVN+.zip/file" },
+    ios: { "FFVN": "https://www.mediafire.com/file/2vi33z9dsyg0j70/ADR+FFVN+AND+IOS+FFVN+.zip/file" }
   },
   {
     id: "bomkeo-v2-bang",
@@ -579,11 +580,11 @@ function landing(){
 
 function allMods(){
   const tiles = [
-    ["👕","MOD ĐỒ","Trang phục, nhân vật","mod-do","img-do1.jpg",true],
-    ["🔫","MOD SÚNG","Skin súng và hiệu ứng","sung","img-coverg.jpg",true],
-    ["🧊","MOD BOM KEO","Skin bom keo","bom-keo","img-keo1.jpg",true],
-    ["🎮","HACK FF","Tiện ích Free Fire","hack-ff","img-cover.jpg",false],
-    ["💃","MOD HÀNH ĐỘNG","Hành động và emote","hanh-dong","img-do5.jpg",false]
+    ["👕","MOD ĐỒ","Trang phục, nhân vật","mod-do","img-all-do.jpg",true],
+    ["🔫","MOD SÚNG","Skin súng và hiệu ứng","sung","img-all-sung.jpg",true],
+    ["🧊","MOD BOM KEO","Skin bom keo","bom-keo","img-all-keo.jpg",true],
+    ["🎮","HACK FF","Tiện ích Free Fire","hack-ff","img-all-hack.jpg",false],
+    ["💃","MOD HÀNH ĐỘNG","Hành động và emote","hanh-dong","img-all-hanhdong.jpg",false]
   ];
   app.innerHTML = `<h1 class="sec">ALL MOD</h1><div class="mod-grid">` +
     tiles.map(([icon,title,desc,path,img,featured]) => `<a class="mod-tile" href="#/${path}"><span class="mod-preview"><img src="${img}" loading="lazy" decoding="async" alt="Ảnh xem trước ${title}"></span><span class="mod-tile-body"><span class="mod-tile-heading"><strong><span class="mod-icon" aria-hidden="true">${icon}</span>${title}</strong>${featured ? `<span class="mod-badge">MỚI</span>` : ""}</span><small>${desc}</small></span></a>`).join("") +
