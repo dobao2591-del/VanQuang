@@ -62,12 +62,18 @@ main{max-width:680px;margin:0 auto;padding:16px}
 .drop a{display:block;padding:12px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600}
 .drop a:hover{background:var(--bg)}
 .mod-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.mod-tile{display:flex;min-height:150px;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px 12px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);text-decoration:none;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
-.mod-tile:active{transform:scale(.98)}
-.mod-icon{display:grid;place-items:center;width:56px;height:56px;margin-bottom:12px;border-radius:16px;background:rgba(84,87,224,.14);color:var(--acc);font-size:28px}
-.mod-tile strong{font-size:16px;line-height:1.3}
-.mod-tile small{margin-top:6px;color:var(--mute);font-size:12px}
-@media(max-width:380px){.mod-grid{gap:10px}.mod-tile{min-height:135px;padding:14px 8px}.mod-tile strong{font-size:14px}}
+.mod-tile{position:relative;display:flex;min-width:0;flex-direction:column;align-items:stretch;justify-content:flex-start;overflow:hidden;padding:0;border:1px solid var(--line);border-radius:17px;background:var(--card);color:var(--ink);text-decoration:none;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.mod-tile:active{transform:scale(.985)}
+.mod-preview{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,#172044,#080b18)}
+.mod-preview img{display:block;width:100%;height:100%;object-fit:cover}
+.mod-preview:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.18))}
+.mod-tile-body{display:block;padding:10px 12px 13px;min-height:82px}
+.mod-tile-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px}
+.mod-tile strong{font-size:15px;line-height:1.3;min-width:0}
+.mod-tile small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px;color:var(--mute);font-size:12px;line-height:1.4}
+.mod-icon{font-size:17px;vertical-align:-1px;margin-right:5px}
+.mod-badge{flex:none;padding:3px 8px;border-radius:999px;background:rgba(22,163,74,.16);color:#31c879;font-size:11px;font-weight:800;white-space:nowrap}
+@media(max-width:380px){.mod-grid{gap:10px}.mod-tile-body{padding:8px 9px 11px}.mod-tile strong{font-size:13px}.mod-tile small{font-size:11px}}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:20px 16px 30px}
 .card,.box,.issue,.home-panel,.back,.menu-btn,.home-notice img{box-shadow:var(--shadow)}
 .tick{flex:none;width:28px;height:28px}
@@ -111,6 +117,46 @@ const COVERG15 = "img-coverg15.jpg";
 const COVERG16 = "img-coverg16.jpg";
 const COVERG17 = "img-coverg17.jpg";
 const POSTS = [
+  {
+    id: "hanh-dong-tho-lac-hong-luyen-vo-vip",
+    cat: "hanh-dong",
+    title: "MOD HÀNH ĐỘNG FFVN - Thỏ Lắc Hông sang Luyện Võ VIP",
+    char: "Hành động: Thỏ Lắc Hông → Luyện Võ VIP",
+    date: "28/11/2026",
+    versions: ["ADR FFVN", "iOS FFVN"],
+    android: { "ADR FFVN": "https://www.mediafire.com/file/2vi33z9dsyg0j70/ADR+FFVN+AND+IOS+FFVN+.zip/file" },
+    ios: { "iOS FFVN": "https://www.mediafire.com/file/2vi33z9dsyg0j70/ADR+FFVN+AND+IOS+FFVN+.zip/file" }
+  },
+  {
+    id: "bomkeo-v2-bang",
+    cat: "bom-keo",
+    note: "Link No Vượt. Lên đồ họa thường trở lên để nhìn rõ ảnh keo, đồ họa thấp ảnh sẽ bị mờ.",
+    title: "MOD SKIN FFVN - Bom Keo V2 Graffiti Xanh Băng",
+    char: "Skin: Bom keo V2",
+    date: "28/11/2026",
+    img: "img-keo2.jpg",
+    versions: ["FFVN"],
+    android: {
+      "FFVN": "https://www.mediafire.com/file/tdhp0us3tmzav0z/VQ2+MOD+KEO+V2+ADR+FFVN.zip/file"
+    },
+    ios: {
+      "FFVN": "https://www.mediafire.com/file/1tubctypkwica6t/VQ2+MOD+KEO+V2+IOS+FFVN.zip/file"
+    }
+  },
+  {
+    id: "ignis-ffvn-ao-hong",
+    title: "MOD SKIN FFVN - Ignis Áo Thun Hồng Sọc Đen Quần Jean Rách",
+    char: "Nhân vật: Ignis",
+    date: "28/11/2026",
+    img: "img-do7.jpg",
+    versions: ["FFVN"],
+    android: {
+      "FFVN": "https://www.mediafire.com/file/7xrkvapltxfu7yo/VQ8+ADR+FFVN+.zip/file"
+    },
+    ios: {
+      "FFVN": "https://www.mediafire.com/file/g2atyo6hw5xsbgx/VQ8+IOS+FFVN+.zip/file"
+    }
+  },
   {
     id: "bomkeo-sinhnhat8-graffiti",
     cat: "bom-keo",
@@ -533,13 +579,14 @@ function landing(){
 
 function allMods(){
   const tiles = [
-    ["👕","MOD ĐỒ","Trang phục, nhân vật","mod-do"],
-    ["🔫","MOD SÚNG","Skin súng và hiệu ứng","sung"],
-    ["🧊","MOD BOM KEO","Skin bom keo","bom-keo"],
-    ["🎮","HACK FF","Tiện ích Free Fire","hack-ff"]
+    ["👕","MOD ĐỒ","Trang phục, nhân vật","mod-do","img-do1.jpg",true],
+    ["🔫","MOD SÚNG","Skin súng và hiệu ứng","sung","img-coverg.jpg",true],
+    ["🧊","MOD BOM KEO","Skin bom keo","bom-keo","img-keo1.jpg",true],
+    ["🎮","HACK FF","Tiện ích Free Fire","hack-ff","img-cover.jpg",false],
+    ["💃","MOD HÀNH ĐỘNG","Hành động và emote","hanh-dong","img-do5.jpg",false]
   ];
   app.innerHTML = `<h1 class="sec">ALL MOD</h1><div class="mod-grid">` +
-    tiles.map(([icon,title,desc,path]) => `<a class="mod-tile" href="#/${path}"><span class="mod-icon" aria-hidden="true">${icon}</span><strong>${title}</strong><small>${desc}</small></a>`).join("") +
+    tiles.map(([icon,title,desc,path,img,featured]) => `<a class="mod-tile" href="#/${path}"><span class="mod-preview"><img src="${img}" loading="lazy" decoding="async" alt="Ảnh xem trước ${title}"></span><span class="mod-tile-body"><span class="mod-tile-heading"><strong><span class="mod-icon" aria-hidden="true">${icon}</span>${title}</strong>${featured ? `<span class="mod-badge">MỚI</span>` : ""}</span><small>${desc}</small></span></a>`).join("") +
     `</div>`;
 }
 
@@ -561,7 +608,7 @@ function detail(p){
     <div class="date">Ngày đăng: ${esc(p.date)}</div>
     <ul class="info"><li>🎭 ${esc(p.char)}</li><li>📦 Phiên bản hỗ trợ: ${esc(p.versions.join(", "))}</li></ul><div class="note">${p.note || (p.cat === "sung" ? "Link Vượt 1 Lần" : "Link No Vượt")}</div>
     ${group("Android","📱",p.android)}${group("iOS","🍎",p.ios)}
-    <a class="back" href="${p.cat === "sung" ? "#/sung" : "#/mod-do"}">${p.cat === "sung" ? "← Quay lại MOD SÚNG" : "← Quay lại MOD ĐỒ"}</a></article>`;
+    <a class="back" href="${p.cat === "sung" ? "#/sung" : p.cat === "hanh-dong" ? "#/hanh-dong" : "#/mod-do"}">${p.cat === "sung" ? "← Quay lại MOD SÚNG" : p.cat === "hanh-dong" ? "← Quay lại MOD HÀNH ĐỘNG" : "← Quay lại MOD ĐỒ"}</a></article>`;
 }
 
 function guns(){
@@ -647,7 +694,7 @@ function box(){
 function route(){
   const id = location.hash.replace("#/", "");
   const p = POSTS.find(x => x.id === id);
-  id === "box-share" ? box() : id === "all-mod" ? allMods() : id === "sung" ? categoryPage("sung", "MOD SÚNG") : id === "bom-keo" ? categoryPage("bom-keo", "MOD BOM KEO") : id === "hack-ff" ? categoryPage("hack-ff", "HACK FF") : id === "bao-loi" ? report() : id === "mod-do" ? home() : p ? detail(p) : landing();
+  id === "box-share" ? box() : id === "all-mod" ? allMods() : id === "sung" ? categoryPage("sung", "MOD SÚNG") : id === "bom-keo" ? categoryPage("bom-keo", "MOD BOM KEO") : id === "hack-ff" ? categoryPage("hack-ff", "HACK FF") : id === "hanh-dong" ? categoryPage("hanh-dong", "MOD HÀNH ĐỘNG") : id === "bao-loi" ? report() : id === "mod-do" ? home() : p ? detail(p) : landing();
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
