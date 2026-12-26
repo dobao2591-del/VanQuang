@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lấy mã Link4m - VQL4M</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',sans-serif; }
+  body {
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px;
+  }
+  .container {
+    background:#fff; border-radius:20px; padding:30px; max-width:420px; width:100%;
+    box-shadow:0 20px 60px rgba(0,0,0,0.3); text-align:center;
+  }
+  h1 { color:#333; margin-bottom:5px; font-size:22px; }
+  .sub { color:#888; font-size:13px; margin-bottom:20px; }
+  .code-box {
+    background:#f0f4ff; padding:20px; border-radius:12px; margin:15px 0;
+    font-family:monospace; font-size:26px; font-weight:bold; color:#4a5bd0;
+    border:2px dashed #667eea; word-break:break-all; letter-spacing:2px;
+  }
+  .btn { display:block; width:100%; padding:15px; margin:10px 0; border:none; border-radius:12px; font-size:16px; font-weight:bold; cursor:pointer; color:#fff; text-decoration:none; }
+  .btn-copy { background:#2ecc71; }
+  .btn-back { background:#888; }
+  .info { font-size:13px; color:#888; margin-top:15px; }
+  .toast { position:fixed; top:20px; left:50%; transform:translateX(-50%); background:#333; color:#fff; padding:12px 24px; border-radius:10px; opacity:0; transition:opacity 0.3s; pointer-events:none; z-index:99; }
+  .toast.show { opacity:1; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🔗 Lấy mã Link4m</h1>
+  <div class="sub">Mỗi lần vượt link = 5 xu • Tối đa 2 lần/ngày</div>
+  <div class="code-box" id="codeBox"></div>
+  <button class="btn btn-copy" onclick="copyCode()">📋 Copy mã</button>
+  <a href="index.html" class="btn btn-back">⬅️ Quay lại</a>
+  <div class="info" id="status"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  function randomSuffix(len = 5) {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    let s = '';
+    for (let i = 0; i < len; i++) s += chars.charAt(Math.floor(Math.random() * chars.length));
+    return s;
+  }
+
+  function getTodayCount(type) {
+    try {
+      const user = JSON.parse(localStorage.getItem('vq_user') || 'null');
+      if (!user) return 0;
+      const d = new Date();
+      const today = `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+      return (user.dailyCount && user.dailyCount[today] && user.dailyCount[today][type]) || 0;
+    } catch(e) { return 0; }
+  }
+
+  function generateUniqueCode(type) {
+    const prefix = type === 'l4m' ? 'VQL4M-' : 'VQGTF-';
+    let validKeys = [];
+    try { validKeys = JSON.parse(localStorage.getItem('valid_keys') || '[]'); } catch(e) {}
+    const existing = new Set(validKeys.map(k => k.code));
+
+    let code = '', attempts = 0;
+    do {
+      code = prefix + randomSuffix(5);
+      attempts++;
+      if (attempts > 100) {
+        code = prefix + randomSuffix(3) + Date.now().toString(36).slice(-2);
+        break;
+      }
+    } while (existing.has(code));
+    return code;
+  }
+
+  let currentCode = '';
+
+  function generateAuto() {
+    const today = getTodayCount('l4m');
+    if (today >= 2) {
+      document.getElementById('codeBox').textContent = '❌ Hết lượt hôm nay';
+      document.getElementById('status').textContent = 'Bạn đã dùng 2/2 lượt hôm nay. Quay lại sau 00:00.';
+      return;
+    }
+
+    currentCode = generateUniqueCode('l4m');
+    document.getElementById('codeBox').textContent = currentCode;
+
+    try {
+      const validKeys = JSON.parse(localStorage.getItem('valid_keys') || '[]');
+      validKeys.push({ code: currentCode, type: 'l4m', used: false, createdAt: Date.now() });
+      localStorage.setItem('valid_keys', JSON.stringify(validKeys));
+    } catch(e) {}
+
+    document.getElementById('status').textContent = `Còn ${2 - today}/2 lượt hôm nay`;
+  }
+
+  function copyCode() {
+    if (!currentCode) generateAuto();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(currentCode).catch(() => fallbackCopy(currentCode));
+    } else {
+      fallbackCopy(currentCode);
+    }
+    showToast('📋 Đã copy mã: ' + currentCode);
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  window.addEventListener('pageshow', (e) => { if (e.persisted) generateAuto(); });
+  generateAuto();
+</script>
+</body>
+</html>
