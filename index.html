@@ -82,6 +82,13 @@
   .ava { flex:none; background-size:cover; background-position:center; }
   .btn-google { width:100%; background:#fff; color:#000; border:none; padding:13px; border-radius:10px; font-weight:bold; margin-bottom:16px; }
   #toast { position:fixed; left:16px; right:16px; bottom:24px; z-index:100; background:#fff; color:#000; padding:14px; border-radius:12px; text-align:center; font-weight:bold; box-shadow:0 8px 30px #000a; }
+  .rank .row { border-bottom:1px solid #2a2a2a; }
+  .rank .no { width:34px; height:34px; border-radius:10px; display:flex; flex:none; align-items:center; justify-content:center; font-weight:bold; color:#aaa; }
+  .rank .top { background:#242424; color:#fff; }
+  .rank .first { color:#ffc21f; }
+  .rank .tag { margin-left:8px; font-size:12px; color:#ffc21f; border:1px solid #333; border-radius:6px; padding:1px 8px; }
+  .rank .pts { white-space:nowrap; color:#999; }
+  .rank .pts b { color:#fff; }
 </style>
 </head>
 <body>
@@ -144,9 +151,8 @@
   </div>
 
   <div class="card rank">
-    <div class="row"><b class="grow">🏆 Bảng xếp hạng</b></div>
+    <div class="row"><span>Hạng của bạn</span><b class="no top" id="rkPos">—</b><span class="grow"></span><span class="pts"><b id="rkCoin">0</b> xu</span></div>
     <div id="rkList"></div>
-    <div class="row me"><b>Bạn</b><div class="ava" id="rkAva">K</div><div class="grow"><b id="rkName">Khách</b></div><div><b id="rkCoin">0</b> xu</div></div>
     <div class="row desc" style="margin:0">Đăng nhập Google để có tên trên bảng.</div>
   </div>
 </div>
@@ -289,8 +295,8 @@ let profile = null, fb = null, synced = null;
 
 function renderExtra() {
   const u = getUser(), name = session.startsWith('g:') ? (profile?.name || 'Google') : (session || 'Khách'), $ = id => document.getElementById(id);
-  $('evName').textContent = $('rkName').textContent = name;
-  ['evAva','rkAva'].forEach(id => {
+  $('evName').textContent = name;
+  ['evAva'].forEach(id => {
     $(id).textContent = profile?.photo ? '' : name[0].toUpperCase();
     $(id).style.backgroundImage = profile?.photo ? `url("${encodeURI(profile.photo)}")` : '';
   });
@@ -302,25 +308,48 @@ function renderExtra() {
   $('outBox').hidden = !session;
   $('accWho').textContent = session ? name : '';
   pushRank();
+  drawRank();
 }
 
 function pushRank() {
   if (!synced || session !== 'g:' + synced) return;
-  fb.setDoc(fb.doc(fb.db, 'leaderboard', synced), { name: String(profile.name).slice(0, 50), xu: getUser().balance })
+  fb.setDoc(fb.doc(fb.db, 'leaderboard', synced), { name: String(profile.name).slice(0, 50), photo: String(profile.photo || '').slice(0, 500), xu: getUser().balance })
     .catch(() => alert('Chưa lưu được lên bảng xếp hạng.'));
 }
-function drawRank(snap) {
-  document.getElementById('rkList').replaceChildren(...snap.docs.map((d, i) => {
-    const row = document.createElement('div');
-    row.className = 'row';
-    [['b', i + 1], ['span', d.data().name], ['b', d.data().xu + ' xu']].forEach(([tag, text], k) => {
-      const el = document.createElement(tag);
-      el.textContent = text;
-      if (k === 1) el.className = 'grow';
-      row.append(el);
-    });
+let rankSnap = null;
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  e.className = cls;
+  e.textContent = text;
+  return e;
+}
+async function drawRank(snap) {
+  if (snap) rankSnap = snap;
+  if (!rankSnap) return;
+  const mine = synced && session === 'g:' + synced ? synced : null;
+  let pos = '—';
+  document.getElementById('rkList').replaceChildren(...rankSnap.docs.map((d, i) => {
+    const p = d.data(), me = d.id === mine;
+    if (me) pos = '#' + (i + 1);
+    const row = el('div', me ? 'row me' : 'row', '');
+    const photo = String(p.photo || '');
+    const ava = el('div', 'ava', photo.startsWith('https://') ? '' : String(p.name)[0]?.toUpperCase() || '?');
+    if (photo.startsWith('https://')) ava.style.backgroundImage = `url("${encodeURI(photo)}")`;
+    const name = el('b', 'grow', p.name);
+    if (me) name.append(el('span', 'tag', 'Bạn'));
+    const pts = el('span', 'pts', ' xu');
+    pts.prepend(el('b', '', p.xu));
+    row.append(el('b', 'no' + (i === 0 ? ' first' : i < 3 ? ' top' : ''), i + 1), ava, name, pts);
     return row;
   }));
+  const label = document.getElementById('rkPos');
+  label.textContent = pos;
+  if (mine && pos === '—') {
+    try {
+      const q = fb.query(fb.collection(fb.db, 'leaderboard'), fb.where('xu', '>', getUser().balance));
+      label.textContent = '#' + ((await fb.getCountFromServer(q)).data().count + 1);
+    } catch (e) {}
+  }
 }
 
 function show(v) {
