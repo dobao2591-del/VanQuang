@@ -89,6 +89,11 @@
   .rank .tag { margin-left:8px; font-size:12px; color:#ffc21f; border:1px solid #333; border-radius:6px; padding:1px 8px; }
   .rank .pts { white-space:nowrap; color:#999; }
   .rank .pts b { color:#fff; }
+  .rank .pts { display:flex; align-items:center; gap:5px; }
+  .prize { margin-top:16px; background:#2b2a33; border-left:5px solid #e8857c; border-radius:12px; padding:14px 16px; line-height:1.6; }
+  .prize .head { display:flex; gap:12px; justify-content:space-between; }
+  .prize .thumb { flex:none; width:64px; height:64px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:34px; background:linear-gradient(135deg,#34d399,#2563eb); }
+  .prize button { width:100%; margin-top:12px; padding:12px 0 0; background:none; border:0; border-top:1px solid #55525f; color:#e8857c; font-weight:bold; }
 </style>
 </head>
 <body>
@@ -146,12 +151,17 @@
     </div>
   </div>
 
-  <div class="other-links">
-    Cách khác: <a href="#" onclick="openRefModal()">Mời bạn bè (+10 xu)</a>
+  <div class="prize">
+    <div class="head">
+      <div><b style="color:#e8857c">VanQuang</b><br><b>Đua top nhận thưởng hằng tháng</b><br>Top 1, 2, 3 người có nhiều xu nhất trong mỗi tháng sẽ nhận giải.</div>
+      <div class="thumb">🏆</div>
+    </div>
+    <div>🥇 Hạng 1: <b>70k</b><br>🥈 Hạng 2: <b>30k</b><br>🥉 Hạng 3: <b>10k</b></div>
+    <button type="button" onclick="document.querySelector('.rank').scrollIntoView({behavior:'smooth'})">XEM BẢNG XẾP HẠNG</button>
   </div>
 
   <div class="card rank">
-    <div class="row"><span>Hạng của bạn</span><b class="no top" id="rkPos">—</b><span class="grow"></span><span class="pts"><b id="rkCoin">0</b> xu</span></div>
+    <div class="row"><span>Hạng của bạn</span><b class="no top" id="rkPos">—</b><span class="grow"></span><span class="pts"><b id="rkCoin">0</b><span class="xu">$</span> xu</span></div>
     <div id="rkList"></div>
     <div class="row desc" style="margin:0">Đăng nhập Google để có tên trên bảng.</div>
   </div>
@@ -337,8 +347,8 @@ async function drawRank(snap) {
     if (photo.startsWith('https://')) ava.style.backgroundImage = `url("${encodeURI(photo)}")`;
     const name = el('b', 'grow', p.name);
     if (me) name.append(el('span', 'tag', 'Bạn'));
-    const pts = el('span', 'pts', ' xu');
-    pts.prepend(el('b', '', p.xu));
+    const pts = el('span', 'pts', '');
+    pts.append(el('b', '', p.xu), el('span', 'xu', '$'), 'xu');
     row.append(el('b', 'no' + (i === 0 ? ' first' : i < 3 ? ' top' : ''), i + 1), ava, name, pts);
     return row;
   }));
