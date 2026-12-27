@@ -94,6 +94,10 @@
   .prize .head { display:flex; gap:12px; justify-content:space-between; }
   .prize .thumb { flex:none; width:64px; height:64px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:34px; background:linear-gradient(135deg,#34d399,#2563eb); }
   .prize button { width:100%; margin-top:12px; padding:12px 0 0; background:none; border:0; border-top:1px solid #55525f; color:#e8857c; font-weight:bold; }
+  .code-item { border:1px solid #333; border-radius:12px; padding:14px; margin-top:12px; }
+  .used-date, .used { color:#999; font-size:13px; }
+  .used { margin-left:12px; }
+  .live { color:#4ade80; } .dead { color:#f87171; }
 </style>
 </head>
 <body>
@@ -102,7 +106,7 @@
 <div class="header">
   <div class="header-left">
     <button class="btn-top">☰</button>
-    <button class="btn-top" onclick="openRefModal()">🎁 Mời bạn bè</button>
+    <button class="btn-top" onclick="show('code')">🎁 Code</button>
   </div>
   <div class="coin-badge">
     <span class="coin-icon"><span>$</span></span>
@@ -132,7 +136,7 @@
     <div class="desc">Mở link → Vượt link lấy key → Dán key nhận xu</div>
     <div class="note" id="noteL4M">Bạn đã làm đủ 2 lượt hôm nay. Quay lại sau 00:00.</div>
     <div class="input-row">
-      <input type="text" class="key-input" id="inputL4M" placeholder="VQL4M-XXXXXXXX" maxlength="14">
+      <input type="text" class="key-input" id="inputL4M" placeholder="VQL4M-" maxlength="14">
       <button class="btn-claim" id="claimL4M" onclick="claimKey('l4m')"><span class="xu">$</span> Nhận 5 xu</button>
     </div>
   </div>
@@ -146,7 +150,7 @@
     <div class="desc">Mở link → Vượt link lấy key → Dán key nhận xu</div>
     <div class="note" id="noteGTF">Bạn đã làm đủ 2 lượt hôm nay. Quay lại sau 00:00.</div>
     <div class="input-row">
-      <input type="text" class="key-input" id="inputGTF" placeholder="VQGTF-XXXXXXXX" maxlength="14">
+      <input type="text" class="key-input" id="inputGTF" placeholder="VQGTF-" maxlength="14">
       <button class="btn-claim" id="claimGTF" onclick="claimKey('gtf')"><span class="xu">$</span> Nhận 5 xu</button>
     </div>
   </div>
@@ -164,6 +168,28 @@
     <div class="row"><span>Hạng của bạn</span><b class="no top" id="rkPos">—</b><span class="grow"></span><span class="pts"><b id="rkCoin">0</b><span class="xu">$</span> xu</span></div>
     <div id="rkList"></div>
     <div class="row desc" style="margin:0">Đăng nhập Google để có tên trên bảng.</div>
+  </div>
+</div>
+
+<div class="container" id="v-code" hidden>
+  <div class="card">
+    <div class="card-title">① Nhập code</div>
+    <input class="field" id="codeInput" placeholder="🎁 Nhập code" maxlength="30" style="margin-top:12px">
+    <button class="btn-task" id="codeBtn" style="width:100%">Nhận xu</button>
+    <p class="desc">Đăng nhập Google rồi nhập code để nhận xu.</p>
+  </div>
+  <div class="card">
+    <div class="card-title">② Code đã phát</div>
+    <p class="desc">Hiện code phát trong 30 ngày gần nhất.</p>
+    <div id="codeList"></div>
+  </div>
+  <div class="card" id="adminBox" hidden>
+    <div class="card-title" style="margin-bottom:12px">Admin: tạo code</div>
+    <input class="field" id="aCode" placeholder="Mã code (VD: NOEL2026)" maxlength="30">
+    <input class="field" id="aTitle" placeholder="Tên (VD: Code Giáng sinh)" maxlength="60">
+    <input class="field" id="aXu" type="number" placeholder="Số xu">
+    <input class="field" id="aDays" type="number" placeholder="Hết hạn sau mấy ngày">
+    <button class="btn-green" id="aMake">Tạo code</button>
   </div>
 </div>
 
@@ -191,20 +217,6 @@
   <div class="card" id="outBox" hidden>
     <p>Đang đăng nhập: <b id="accWho"></b></p>
     <button class="btn-close" id="logout">Đăng xuất</button>
-  </div>
-</div>
-
-<div class="modal" id="refModal">
-  <div class="modal-content">
-    <h2>🎁 Mời bạn bè nhận 10 xu</h2>
-    <p style="font-size:13px;color:#aaa">Chia sẻ mã này cho bạn bè. Khi họ nhập mã, cả 2 đều nhận 10 xu!</p>
-    <div class="ref-box" id="myRefCode">REF-XXXXXX</div>
-    <button class="btn-green" onclick="copyRef()">📋 Copy mã giới thiệu</button>
-    <hr style="border-color:#2a2a2a; margin:16px 0;">
-    <p style="font-size:13px;color:#aaa; margin-bottom:8px">Hoặc nhập mã bạn bè để nhận 10 xu:</p>
-    <input type="text" class="friend-input" id="friendRefInput" placeholder="Nhập mã bạn bè (REF-XXXXXX)" maxlength="10">
-    <button class="btn-blue" onclick="applyFriendRef()">✅ Nhập mã nhận 10 xu</button>
-    <button class="btn-close" onclick="closeRefModal()">Đóng</button>
   </div>
 </div>
 
@@ -261,7 +273,6 @@ function renderUI() {
   renderExtra();
   const user = getUser();
   document.getElementById('balance').textContent = user.balance;
-  document.getElementById('myRefCode').textContent = user.refCode;
 
   const l4mCount = getTodayCount('l4m');
   if (l4mCount >= 2) {
@@ -319,6 +330,7 @@ function renderExtra() {
   $('accWho').textContent = session ? name : '';
   pushRank();
   drawRank();
+  drawCodes();
 }
 
 function pushRank() {
@@ -362,8 +374,73 @@ async function drawRank(snap) {
   }
 }
 
+const ADMIN_EMAIL = 'dobao2591@gmail.com';
+let codeSnap = null;
+function drawCodes(snap) {
+  if (snap) codeSnap = snap;
+  document.getElementById('adminBox').hidden = !(synced && profile?.email === ADMIN_EMAIL);
+  if (!codeSnap) return;
+  const used = getUser().usedPub || {}, date = t => t.toDate().toLocaleDateString('vi-VN');
+  document.getElementById('codeList').replaceChildren(...codeSnap.docs
+    .filter(d => Date.now() - d.data().created.toMillis() < 30 * 86400000)
+    .map(d => {
+      const c = d.data(), live = c.expires.toMillis() > Date.now();
+      const box = el('div', 'code-item', '');
+      const state = el('div', live ? 'live' : 'dead', live ? '● Còn dùng được' : '● Hết hạn');
+      if (used[d.id]) state.append(el('span', 'used', 'Bạn đã dùng'));
+      box.append(el('b', '', `${c.title}  +${c.xu} xu`), el('div', 'used-date', `Phát ${date(c.created)}, hết hạn ${date(c.expires)}`), state);
+      return box;
+    }));
+}
+const readCode = id => document.getElementById(id).value.trim().toUpperCase();
+
+document.getElementById('codeBtn').onclick = async e => {
+  const code = readCode('codeInput');
+  if (!synced) { alert('Hãy đăng nhập Google trước.'); return; }
+  if (!/^[A-Z0-9_-]{3,30}$/.test(code)) { alert('Code không hợp lệ.'); return; }
+  const uid = synced, btn = e.currentTarget;
+  btn.disabled = true;
+  try {
+    const snap = await fb.getDoc(fb.doc(fb.db, 'codes', code));
+    if (!snap.exists()) alert('Code không tồn tại.');
+    else if (snap.data().expires.toMillis() <= Date.now()) alert('Code đã hết hạn.');
+    else {
+      const used = fb.doc(fb.db, 'codes', code, 'used', uid);
+      if ((await fb.getDoc(used)).exists()) alert('Bạn đã dùng code này rồi.');
+      else {
+        await fb.setDoc(used, { at: fb.serverTimestamp() });
+        if (session === 'g:' + uid) {
+          const c = snap.data(), user = getUser();
+          user.earned = (user.earned ?? user.balance) + c.xu;
+          user.balance += c.xu;
+          user.usedPub = { ...user.usedPub, [c.pub]: true };
+          saveUser(user);
+          renderUI();
+          alert(`🎉 +${c.xu} xu!`);
+          document.getElementById('codeInput').value = '';
+        }
+      }
+    }
+  } catch (err) { alert('Chưa nhận được code: ' + err.code); }
+  btn.disabled = false;
+};
+
+document.getElementById('aMake').onclick = async () => {
+  const code = readCode('aCode'), title = document.getElementById('aTitle').value.trim();
+  const xu = Number(document.getElementById('aXu').value), days = Number(document.getElementById('aDays').value);
+  if (!/^[A-Z0-9_-]{3,30}$/.test(code) || !title || !Number.isInteger(xu) || xu < 1 || !(days > 0)) { alert('Điền đủ 4 ô (code không dấu, không cách).'); return; }
+  try {
+    const pub = String(Date.now()), expires = fb.Timestamp.fromMillis(Date.now() + days * 86400000);
+    const batch = fb.writeBatch(fb.db);
+    batch.set(fb.doc(fb.db, 'codes', code), { xu, expires, pub });
+    batch.set(fb.doc(fb.db, 'codelist', pub), { title, xu, expires, created: fb.Timestamp.now() });
+    await batch.commit();
+    alert('Đã tạo code ' + code);
+  } catch (err) { alert('Không tạo được: ' + err.code); }
+};
+
 function show(v) {
-  ['home','event','account'].forEach(n => document.getElementById('v-' + n).hidden = n !== v);
+  ['home','event','account','code'].forEach(n => document.getElementById('v-' + n).hidden = n !== v);
   document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   scrollTo(0, 0);
 }
@@ -409,6 +486,8 @@ async function startFirebase() {
   const [app, a, f] = await Promise.all(['app', 'auth', 'firestore'].map(n => import(base + 'firebase-' + n + '.js')));
   const root = app.initializeApp(FIREBASE_CONFIG);
   fb = { ...a, ...f, auth: a.getAuth(root), db: f.getFirestore(root) };
+  f.onSnapshot(f.query(f.collection(fb.db, 'codelist'), f.orderBy('created', 'desc'), f.limit(20)), drawCodes,
+    () => alert('Chưa tải được danh sách code.'));
   f.onSnapshot(f.query(f.collection(fb.db, 'leaderboard'), f.orderBy('xu', 'desc'), f.limit(10)), drawRank,
     () => alert('Chưa tải được bảng xếp hạng.'));
   a.onAuthStateChanged(fb.auth, async user => {
@@ -463,32 +542,6 @@ function claimKey(type) {
 
   inputEl.value = '';
   alert("🎉 Nhận thành công +5 xu!");
-  renderUI();
-}
-
-function openRefModal() { document.getElementById('refModal').style.display = 'flex'; }
-function closeRefModal() { document.getElementById('refModal').style.display = 'none'; }
-function copyRef() {
-  const code = getUser().refCode;
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code);
-  alert("📋 Đã copy mã: " + code);
-}
-function applyFriendRef() {
-  const input = document.getElementById('friendRefInput');
-  const code = input.value.trim().toUpperCase();
-  const user = getUser();
-  
-  if (user.invitedBy) { alert("⚠️ Bạn đã nhập mã rồi!"); return; }
-  if (code === user.refCode) { alert("❌ Không thể tự nhập mã của mình!"); return; }
-  if (!code.startsWith('REF-') || code.length !== 10) { alert("❌ Mã giới thiệu không hợp lệ!"); return; }
-  
-  user.invitedBy = code;
-  user.earned = (user.earned ?? user.balance) + 10;
-  user.balance += 10;
-  saveUser(user);
-  input.value = '';
-  alert("🎉 +10 xu! Nhập mã thành công!");
-  closeRefModal();
   renderUI();
 }
 
