@@ -18,58 +18,52 @@
     border-radius:10px; font-size:14px; cursor:pointer; text-decoration:none;
   }
   .coin-badge {
-    background:#1a1a1a; padding:6px 14px; border-radius:20px; color:#ffb800;
-    font-weight:bold; font-size:15px; border:1px solid #2a2a2a;
+    background:#1c1c1c; padding:4px 14px 4px 6px; border-radius:20px; color:#f0c05a;
+    font-weight:bold; font-size:16px; display:flex; align-items:center; gap:7px;
+    border:1px solid #2a2a2a;
+  }
+  .coin-icon {
+    width:28px; height:28px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #fff3a1, #ffd23f 45%, #f59e0b 80%, #c2410c);
+    border:2px solid #b45309;
+    display:inline-flex; align-items:center; justify-content:center;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,0.35), 0 2px 4px rgba(0,0,0,0.6);
+  }
+  .coin-icon span {
+    font-size:17px; font-weight:900; color:#fef08a;
+    text-shadow:1px 1px 0 #b45309, -1px -1px 0 #f59e0b;
+    line-height:1; margin-top:-1px;
   }
   .container { padding:18px 16px; max-width:500px; margin:0 auto; }
   h1 { font-size:24px; margin-bottom:6px; }
   .subtitle { font-size:13px; color:#999; margin-bottom:18px; line-height:1.5; }
-  .card {
-    background:#141414; border:1px solid #222; border-radius:16px;
-    padding:18px; margin-bottom:16px;
-  }
+  .card { background:#141414; border:1px solid #222; border-radius:16px; padding:18px; margin-bottom:16px; }
   .card-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
   .card-title { font-size:19px; font-weight:bold; }
   .badge-rec { color:#2ecc71; font-size:12px; font-weight:normal; margin-left:6px; }
-  .btn-task {
-    background:#fff; color:#000; border:none; padding:10px 18px; border-radius:10px;
-    font-weight:bold; font-size:14px; cursor:pointer; text-decoration:none;
-  }
+  .btn-task { background:#fff; color:#000; border:none; padding:10px 18px; border-radius:10px; font-weight:bold; font-size:14px; cursor:pointer; }
   .btn-task.disabled { background:#333; color:#666; pointer-events:none; }
   .status-done { color:#aaa; font-size:14px; margin-bottom:4px; }
   .desc { font-size:13px; color:#888; margin-bottom:10px; }
   .note { color:#ffb800; font-size:12px; margin-bottom:8px; display:none; }
   .input-row { display:flex; gap:10px; margin-top:8px; }
-  .key-input {
-    flex:1; background:#1a1a1a; border:1px solid #2a2a2a; color:#fff;
-    padding:14px; border-radius:10px; font-size:15px; outline:none;
-  }
+  .key-input { flex:1; background:#1a1a1a; border:1px solid #2a2a2a; color:#fff; padding:14px; border-radius:10px; font-size:15px; outline:none; }
   .key-input::placeholder { color:#555; }
   .key-input:disabled { opacity:0.5; }
-  .btn-claim {
-    background:#1a1a1a; color:#ffb800; border:1px solid #2a2a2a; padding:14px 16px;
-    border-radius:10px; font-weight:bold; font-size:14px; cursor:pointer; white-space:nowrap;
-  }
-  .btn-claim:disabled { opacity:0.4; cursor:not-allowed; }
+  .btn-claim { background:#ffb800; color:#000; border:none; padding:14px 16px; border-radius:10px; font-weight:bold; font-size:14px; cursor:pointer; white-space:nowrap; }
+  .btn-claim:disabled { background:#444; color:#777; cursor:not-allowed; }
   .other-links { font-size:14px; color:#888; margin-top:8px; }
   .other-links a { color:#3498db; text-decoration:none; }
-  .modal {
-    display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85);
-    align-items:center; justify-content:center; padding:20px; z-index:99;
-  }
-  .modal-content {
-    background:#141414; border:1px solid #2a2a2a; border-radius:16px; padding:22px;
-    width:100%; max-width:400px; text-align:center;
-  }
-  .ref-box {
-    background:#1a1a1a; padding:14px; border-radius:10px; font-family:monospace;
-    font-size:20px; color:#2ecc71; margin:12px 0; border:1px dashed #2ecc71;
-    letter-spacing:2px;
-  }
+  .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); align-items:center; justify-content:center; padding:20px; z-index:99; }
+  .modal-content { background:#141414; border:1px solid #2a2a2a; border-radius:16px; padding:22px; width:100%; max-width:400px; text-align:center; }
+  .ref-box { background:#1a1a1a; padding:14px; border-radius:10px; font-family:monospace; font-size:20px; color:#2ecc71; margin:12px 0; border:1px dashed #2ecc71; letter-spacing:2px; }
   .btn-green { background:#2ecc71; color:#000; border:none; padding:13px; width:100%; border-radius:10px; font-weight:bold; margin-top:8px; cursor:pointer; }
   .btn-blue { background:#3498db; color:#fff; border:none; padding:13px; width:100%; border-radius:10px; font-weight:bold; margin-top:8px; cursor:pointer; }
   .btn-close { background:#333; color:#fff; border:none; padding:11px; width:100%; border-radius:10px; margin-top:10px; cursor:pointer; }
   .friend-input { width:100%; background:#1a1a1a; border:1px solid #2a2a2a; color:#fff; padding:13px; border-radius:10px; outline:none; }
+  .toast { position:fixed; top:20px; left:50%; transform:translateX(-50%); background:#2ecc71; color:#000; padding:12px 20px; border-radius:8px; font-weight:bold; opacity:0; transition:opacity 0.3s; pointer-events:none; z-index:100; }
+  .toast.show { opacity:1; }
+  .toast.error { background:#e74c3c; color:#fff; }
 </style>
 </head>
 <body>
@@ -79,14 +73,17 @@
     <button class="btn-top">☰</button>
     <button class="btn-top" onclick="openRefModal()">🎁 Mời bạn bè</button>
   </div>
-  <div class="coin-badge">🔥 <span id="balance">0</span></div>
+  <div class="coin-badge">
+    <span class="coin-icon"><span>$</span></span>
+    <span id="balance">0</span>
+  </div>
 </div>
 
 <div class="container">
   <h1>Nhận điểm</h1>
   <div class="subtitle">
     Nhận điểm miễn phí<br>
-    Link4m +5 xu, 2 lượt / ngày · Gtraffic +5 xu, 2 lượt / ngày · đặt lại 00:00
+    Link4m +5 xu, 2 lượt / ngày · Gtraffic +5 xu, 2 lượt / ngày · Đặt lại sau 00:00
   </div>
 
   <div class="card">
@@ -95,25 +92,25 @@
       <button id="btnTaskL4M" class="btn-task" onclick="goTask('l4m')">Làm nhiệm vụ</button>
     </div>
     <div class="status-done" id="statusL4M">Chưa làm hôm nay</div>
-    <div class="desc">Mở link &gt; Vượt link lấy key &gt; Dán key nhận xu</div>
-    <div class="note" id="noteL4M">Bạn đã làm đủ 2 lượt hôm nay. Quay lại sau 00:00.</div>
+    <div class="desc">Mở link → Lấy mã → Dán mã nhận xu</div>
+    <div class="note" id="noteL4M">✅ Đã dùng 2/2 lượt hôm nay. Quay lại sau 00:00.</div>
     <div class="input-row">
-      <input type="text" class="key-input" id="inputL4M" placeholder="VQL4M-..." maxlength="11">
-      <button class="btn-claim" id="claimL4M" onclick="claimKey('l4m')">🔥 Nhận 5 xu</button>
+      <input type="text" class="key-input" id="inputL4M" placeholder="VD: VQL4M-ABC12345" maxlength="14">
+      <button class="btn-claim" id="claimL4M" onclick="claimKey('l4m')">Nhận +5</button>
     </div>
   </div>
 
   <div class="card">
     <div class="card-header">
-      <div class="card-title">Gtraffic</div>
+      <div class="card-title">GTraffic</div>
       <button id="btnTaskGTF" class="btn-task" onclick="goTask('gtf')">Làm nhiệm vụ</button>
     </div>
     <div class="status-done" id="statusGTF">Chưa làm hôm nay</div>
-    <div class="desc">Mở link &gt; Vượt link lấy key &gt; Dán key nhận xu</div>
-    <div class="note" id="noteGTF">Bạn đã làm đủ 2 lượt hôm nay. Quay lại sau 00:00.</div>
+    <div class="desc">Mở link → Lấy mã → Dán mã nhận xu</div>
+    <div class="note" id="noteGTF">✅ Đã dùng 2/2 lượt hôm nay. Quay lại sau 00:00.</div>
     <div class="input-row">
-      <input type="text" class="key-input" id="inputGTF" placeholder="VQGTF-..." maxlength="11">
-      <button class="btn-claim" id="claimGTF" onclick="claimKey('gtf')">🔥 Nhận 5 xu</button>
+      <input type="text" class="key-input" id="inputGTF" placeholder="VD: VQGTF-XYZ67890" maxlength="14">
+      <button class="btn-claim" id="claimGTF" onclick="claimKey('gtf')">Nhận +5</button>
     </div>
   </div>
 
@@ -125,59 +122,72 @@
 <div class="modal" id="refModal">
   <div class="modal-content">
     <h2>🎁 Mời bạn bè nhận 10 xu</h2>
-    <p style="font-size:13px;color:#aaa">Chia sẻ mã này cho bạn bè. Khi họ nhập mã, cả 2 đều nhận 10 xu!</p>
+    <p style="font-size:13px;color:#aaa">Chia sẻ mã này. Khi bạn bè nhập mã, cả hai đều +10 xu!</p>
     <div class="ref-box" id="myRefCode">REF-XXXXXX</div>
-    <button class="btn-green" onclick="copyRef()">📋 Copy mã giới thiệu</button>
+    <button class="btn-green" onclick="copyRef()">📋 Sao chép mã</button>
     <hr style="border-color:#2a2a2a; margin:16px 0;">
-    <p style="font-size:13px;color:#aaa; margin-bottom:8px">Hoặc nhập mã bạn bè để nhận 10 xu:</p>
-    <input type="text" class="friend-input" id="friendRefInput" placeholder="Nhập mã bạn bè (REF-...)" maxlength="10">
-    <button class="btn-blue" onclick="applyFriendRef()">✅ Nhập mã nhận 10 xu</button>
+    <p style="font-size:13px;color:#aaa; margin-bottom:8px">Nhập mã bạn bè:</p>
+    <input type="text" class="friend-input" id="friendRefInput" placeholder="VD: REF-ABC123" maxlength="10">
+    <button class="btn-blue" onclick="applyFriendRef()">✅ Nhận 10 xu</button>
     <button class="btn-close" onclick="closeRefModal()">Đóng</button>
   </div>
 </div>
 
-<script>
-/* 👉 THAY 2 LINK RÚT GỌN THẬT CỦA BẠN VÀO ĐÂY */
-const LINK4M_SHORT_URL  = "https://link4m.co/your-link-here";
-const GTRAFFIC_SHORT_URL = "https://gtraffic.com/your-link-here";
+<div class="toast" id="toast"></div>
 
+<script>
+const LINK4M_SHORT_URL  = "link4m.html";
+const GTRAFFIC_SHORT_URL = "gtraffic.html";
 const STORAGE_KEY = 'vq_user';
+
+function showToast(msg, isError = false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (isError ? ' error' : '');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
 
 function initUser() {
   let user = null;
   try { user = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch(e) {}
   if (!user) {
-    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     let refCode = 'REF-';
-    for (let i = 0; i < 6; i++) refCode += chars.charAt(Math.floor(Math.random() * chars.length));
-    user = {
-      userId: 'U' + Date.now(),
-      refCode: refCode,
-      balance: 0,
-      dailyCount: {},
-      invitedBy: null
+    for (let i = 0; i < 6; i++) refCode += chars[Math.floor(Math.random() * chars.length)];
+    user = { 
+      userId: 'U'+Date.now(), 
+      refCode, 
+      balance: 0, 
+      dailyCount: {}, 
+      usedKeys: {},
+      invitedBy: null 
     };
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(user)); } catch(e) {}
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
   }
   return user;
 }
+
 function getUser() {
   try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || initUser(); }
   catch(e) { return initUser(); }
 }
+
 function saveUser(user) {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(user)); } catch(e) {}
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
 }
+
 function todayKey() {
   const d = new Date();
   return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
 }
+
 function getTodayCount(type) {
   const user = getUser();
   const today = todayKey();
   if (!user.dailyCount[today]) user.dailyCount[today] = { l4m: 0, gtf: 0 };
   return user.dailyCount[today][type] || 0;
 }
+
 function incrementTodayCount(type) {
   const user = getUser();
   const today = todayKey();
@@ -187,7 +197,10 @@ function incrementTodayCount(type) {
 }
 
 function goTask(type) {
-  if (getTodayCount(type) >= 2) return;
+  if (getTodayCount(type) >= 2) {
+    showToast('⚠️ Đã hết lượt hôm nay!', true);
+    return;
+  }
   window.location.href = (type === 'l4m') ? LINK4M_SHORT_URL : GTRAFFIC_SHORT_URL;
 }
 
@@ -203,9 +216,14 @@ function renderUI() {
     document.getElementById('inputL4M').disabled = true;
     document.getElementById('claimL4M').disabled = true;
     document.getElementById('btnTaskL4M').classList.add('disabled');
-    document.getElementById('btnTaskL4M').textContent = "Đã xong hôm nay";
+    document.getElementById('btnTaskL4M').textContent = "Đã xong";
   } else {
-    document.getElementById('statusL4M').textContent = l4mCount === 0 ? "Chưa làm hôm nay" : `Đã làm ${l4mCount}/2 lượt`;
+    document.getElementById('statusL4M').textContent = l4mCount === 0 ? "Chưa làm hôm nay" : `Đã dùng ${l4mCount}/2 lượt`;
+    document.getElementById('noteL4M').style.display = "none";
+    document.getElementById('inputL4M').disabled = false;
+    document.getElementById('claimL4M').disabled = false;
+    document.getElementById('btnTaskL4M').classList.remove('disabled');
+    document.getElementById('btnTaskL4M').textContent = "Làm nhiệm vụ";
   }
 
   const gtfCount = getTodayCount('gtf');
@@ -215,9 +233,14 @@ function renderUI() {
     document.getElementById('inputGTF').disabled = true;
     document.getElementById('claimGTF').disabled = true;
     document.getElementById('btnTaskGTF').classList.add('disabled');
-    document.getElementById('btnTaskGTF').textContent = "Đã xong hôm nay";
+    document.getElementById('btnTaskGTF').textContent = "Đã xong";
   } else {
-    document.getElementById('statusGTF').textContent = gtfCount === 0 ? "Chưa làm hôm nay" : `Đã làm ${gtfCount}/2 lượt`;
+    document.getElementById('statusGTF').textContent = gtfCount === 0 ? "Chưa làm hôm nay" : `Đã dùng ${gtfCount}/2 lượt`;
+    document.getElementById('noteGTF').style.display = "none";
+    document.getElementById('inputGTF').disabled = false;
+    document.getElementById('claimGTF').disabled = false;
+    document.getElementById('btnTaskGTF').classList.remove('disabled');
+    document.getElementById('btnTaskGTF').textContent = "Làm nhiệm vụ";
   }
 }
 
@@ -226,35 +249,48 @@ function claimKey(type) {
   const key = inputEl.value.trim();
   const prefix = type === 'l4m' ? 'VQL4M-' : 'VQGTF-';
 
-  if (!key.startsWith(prefix) || key.length !== 11) {
-    alert(`Mã không hợp lệ! Phải có dạng ${prefix}xxxxx`);
+  if (!key) {
+    showToast('⚠️ Vui lòng nhập mã!', true);
+    return;
+  }
+  
+  if (!key.startsWith(prefix)) {
+    showToast(`❌ Sai định dạng! Phải bắt đầu bằng ${prefix}`, true);
     return;
   }
 
-  let validKeys = [];
-  try { validKeys = JSON.parse(localStorage.getItem('valid_keys') || '[]'); } catch(e) {}
+  if (key.length !== 14) {
+    showToast('❌ Mã phải có 14 ký tự!', true);
+    return;
+  }
 
-  const keyObj = validKeys.find(k => k.code === key && k.type === type && !k.used);
-  if (!keyObj) {
-    alert("Mã không tồn tại hoặc đã được sử dụng!");
+  const suffix = key.substring(prefix.length);
+  if (!/^[A-Za-z0-9]{8}$/.test(suffix)) {
+    showToast('❌ Mã chỉ chứa chữ và số!', true);
+    return;
+  }
+
+  const user = getUser();
+  if (!user.usedKeys) user.usedKeys = {};
+  
+  if (user.usedKeys[key]) {
+    showToast('❌ Mã này đã được sử dụng rồi!', true);
+    inputEl.value = '';
     return;
   }
 
   if (getTodayCount(type) >= 2) {
-    alert("Bạn đã hết lượt hôm nay!");
+    showToast('❌ Đã hết lượt hôm nay!', true);
     return;
   }
 
-  keyObj.used = true;
-  try { localStorage.setItem('valid_keys', JSON.stringify(validKeys)); } catch(e) {}
-
-  const user = getUser();
+  user.usedKeys[key] = Date.now();
   user.balance += 5;
   saveUser(user);
   incrementTodayCount(type);
 
   inputEl.value = '';
-  alert("🎉 Nhận thành công +5 xu!");
+  showToast('🎉 Nhận thành công +5 xu!');
   renderUI();
 }
 
@@ -263,23 +299,36 @@ function closeRefModal() { document.getElementById('refModal').style.display = '
 
 function copyRef() {
   const code = getUser().refCode;
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(code);
-  }
-  alert("Đã copy mã: " + code);
+  navigator.clipboard.writeText(code).then(() => {
+    showToast('📋 Đã copy: ' + code);
+  });
 }
 
 function applyFriendRef() {
-  const code = document.getElementById('friendRefInput').value.trim().toUpperCase();
+  const input = document.getElementById('friendRefInput');
+  const code = input.value.trim().toUpperCase();
   const user = getUser();
-  if (user.invitedBy) { alert("Bạn đã nhập mã người mời rồi!"); return; }
-  if (code === user.refCode) { alert("Không thể tự nhập mã của chính mình!"); return; }
-  if (!code.startsWith('REF-') || code.length !== 10) { alert("Mã giới thiệu không hợp lệ!"); return; }
-
+  
+  if (user.invitedBy) {
+    showToast('⚠️ Bạn đã nhập mã rồi!', true);
+    return;
+  }
+  
+  if (code === user.refCode) {
+    showToast('❌ Không thể tự nhập mã của mình!', true);
+    return;
+  }
+  
+  if (!code.startsWith('REF-') || code.length !== 10) {
+    showToast('❌ Mã giới thiệu không hợp lệ!', true);
+    return;
+  }
+  
   user.invitedBy = code;
   user.balance += 10;
   saveUser(user);
-  alert("🎉 Nhập mã thành công! Bạn nhận +10 xu.");
+  input.value = '';
+  showToast('🎉 +10 xu! Nhập mã thành công!');
   closeRefModal();
   renderUI();
 }
