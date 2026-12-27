@@ -1,44 +1,461 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nhận điểm</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nhận điểm</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}body{background:#0a0a0a;color:#fff;padding-bottom:40px}.header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#0f0f0f;border-bottom:1px solid #1f1f1f;position:sticky;top:0;z-index:10}.header-left{display:flex;gap:10px}.btn-top{background:#1a1a1a;color:#fff;border:1px solid #2a2a2a;padding:8px 14px;border-radius:10px;font-size:14px;cursor:pointer}.coin-badge{background:#1c1c1c;padding:4px 14px 4px 6px;border-radius:20px;color:#f0c05a;font-weight:bold;font-size:16px;display:flex;align-items:center;gap:7px;border:1px solid #2a2a2a}.coin-icon{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3a1,#ffd23f 45%,#f59e0b 80%,#c2410c);border:2px solid #b45309;display:inline-flex;align-items:center;justify-content:center}.coin-icon span{font-size:17px;font-weight:900;color:#fef08a}.container{padding:18px 16px;max-width:500px;margin:0 auto}h1{font-size:24px;margin-bottom:6px}.subtitle{font-size:13px;color:#999;margin-bottom:18px;line-height:1.5}.card{background:#141414;border:1px solid #222;border-radius:16px;padding:18px;margin-bottom:16px}.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px}.card-title{font-size:19px;font-weight:bold}.badge-rec{color:#2ecc71;font-size:12px;margin-left:6px}.btn-task{display:inline-block;background:#fff;color:#000;border:none;padding:10px 18px;border-radius:10px;font-weight:bold;font-size:14px;cursor:pointer;text-decoration:none;text-align:center}.btn-task.disabled{background:#333;color:#777;pointer-events:none}.status-done{color:#aaa;font-size:14px;margin-bottom:4px}.desc{font-size:13px;color:#888;margin-bottom:10px;line-height:1.5}.note{color:#ffb800;font-size:12px;margin:8px 0;display:none;line-height:1.5}.other-links{font-size:14px;color:#888;margin-top:8px}.other-links a{color:#3498db;text-decoration:none}.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:20px;z-index:99}.modal-content{background:#141414;border:1px solid #2a2a2a;border-radius:16px;padding:22px;width:100%;max-width:400px;text-align:center}.ref-box{background:#1a1a1a;padding:14px;border-radius:10px;font-family:monospace;font-size:20px;color:#2ecc71;margin:12px 0;border:1px dashed #2ecc71;letter-spacing:2px}.btn-green,.btn-blue,.btn-close{border:0;padding:13px;width:100%;border-radius:10px;font-weight:bold;margin-top:8px;cursor:pointer}.btn-green{background:#2ecc71;color:#000}.btn-blue{background:#3498db;color:#fff}.btn-close{background:#333;color:#fff}.friend-input,.field{width:100%;background:#1a1a1a;border:1px solid #2a2a2a;color:#fff;padding:13px;border-radius:10px;outline:none;margin-bottom:10px}.tabs{display:flex;gap:8px;max-width:500px;margin:12px auto 0;padding:0 16px}.tabs button{flex:1;padding:11px;border-radius:10px;border:1px solid #2a2a2a;background:#1a1a1a;color:#aaa;font-weight:bold}.tabs button.on{background:#fff;color:#000}.big{font-size:28px;font-weight:bold}.rank{margin-top:26px;padding:0;overflow:hidden}.row{display:flex;align-items:center;gap:12px;padding:14px 16px}.row.me{background:#222;border-left:3px solid #ffb800}.ava{width:42px;height:42px;border-radius:50%;background:#7c5cff;display:flex;align-items:center;justify-content:center;font-weight:bold;flex:none;background-size:cover;background-position:center}.grow{flex:1;min-width:0;overflow-wrap:anywhere}.xu{display:inline-flex;width:18px;height:18px;border-radius:50%;align-items:center;justify-content:center;flex:none;background:#ffc21f;border:2px solid #b45309;color:#7c3f00;font-size:11px;font-weight:900}.btn-google{width:100%;background:#fff;color:#000;border:0;padding:13px;border-radius:10px;font-weight:bold;margin-bottom:12px}.input-row{display:flex;gap:8px;margin-top:12px}.key-input{flex:1;min-width:0;background:#1a1a1a;border:1px solid #2a2a2a;color:#fff;padding:12px;border-radius:10px;font-size:14px;outline:none}.btn-claim{background:#fff;color:#000;border:0;padding:10px 12px;border-radius:10px;font-weight:bold;cursor:pointer;white-space:nowrap}.btn-claim:disabled{opacity:.45;cursor:not-allowed}.toast{position:fixed;left:16px;right:16px;bottom:22px;max-width:460px;margin:auto;background:#252525;border:1px solid #444;color:#fff;padding:13px 16px;border-radius:12px;z-index:200;display:none;box-shadow:0 8px 30px #0008}.muted{color:#888;font-size:12px;line-height:1.5}[hidden]{display:none!important}
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',sans-serif; }
+  body { background:#0a0a0a; color:#fff; padding-bottom:40px; }
+  .header {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:12px 16px; background:#0f0f0f; border-bottom:1px solid #1f1f1f;
+    position:sticky; top:0; z-index:10;
+  }
+  .header-left { display:flex; gap:10px; }
+  .btn-top {
+    background:#1a1a1a; color:#fff; border:1px solid #2a2a2a; padding:8px 14px;
+    border-radius:10px; font-size:14px; cursor:pointer; text-decoration:none;
+  }
+  .coin-badge {
+    background:#1c1c1c; padding:4px 14px 4px 6px; border-radius:20px; color:#f0c05a;
+    font-weight:bold; font-size:16px; display:flex; align-items:center; gap:7px;
+    border:1px solid #2a2a2a;
+  }
+  .coin-icon {
+    width:28px; height:28px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #fff3a1, #ffd23f 45%, #f59e0b 80%, #c2410c);
+    border:2px solid #b45309;
+    display:inline-flex; align-items:center; justify-content:center;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,0.35), 0 2px 4px rgba(0,0,0,0.6);
+  }
+  .coin-icon span {
+    font-size:17px; font-weight:900; color:#fef08a;
+    text-shadow:1px 1px 0 #b45309, -1px -1px 0 #f59e0b;
+    line-height:1; margin-top:-1px;
+  }
+  .container { padding:18px 16px; max-width:500px; margin:0 auto; }
+  h1 { font-size:24px; margin-bottom:6px; }
+  .subtitle { font-size:13px; color:#999; margin-bottom:18px; line-height:1.5; }
+  .card { background:#141414; border:1px solid #222; border-radius:16px; padding:18px; margin-bottom:16px; }
+  .card-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+  .card-title { font-size:19px; font-weight:bold; }
+  .badge-rec { color:#2ecc71; font-size:12px; font-weight:normal; margin-left:6px; }
+  .btn-task {
+    display:inline-block; background:#fff; color:#000; border:none; padding:10px 18px;
+    border-radius:10px; font-weight:bold; font-size:14px; cursor:pointer;
+    text-decoration:none; text-align:center;
+  }
+  .btn-task.disabled { background:#333; color:#666; pointer-events:none; }
+  .status-done { color:#aaa; font-size:14px; margin-bottom:4px; }
+  .desc { font-size:13px; color:#888; margin-bottom:10px; }
+  .note { color:#ffb800; font-size:12px; margin-bottom:8px; display:none; }
+  .input-row { display:flex; gap:10px; margin-top:8px; }
+  .key-input { flex:1; background:#1a1a1a; border:1px solid #2a2a2a; color:#fff; padding:14px; border-radius:10px; font-size:15px; outline:none; }
+  .key-input::placeholder { color:#555; }
+  .key-input:disabled { opacity:0.5; }
+  .btn-claim { background:#1a1a1a; color:#ffb800; border:1px solid #2a2a2a; padding:14px 16px; border-radius:10px; font-weight:bold; font-size:14px; cursor:pointer; white-space:nowrap; }
+  .btn-claim:disabled { opacity:0.4; cursor:not-allowed; }
+  .other-links { font-size:14px; color:#888; margin-top:8px; }
+  .other-links a { color:#3498db; text-decoration:none; }
+  .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); align-items:center; justify-content:center; padding:20px; z-index:99; }
+  .modal-content { background:#141414; border:1px solid #2a2a2a; border-radius:16px; padding:22px; width:100%; max-width:400px; text-align:center; }
+  .ref-box { background:#1a1a1a; padding:14px; border-radius:10px; font-family:monospace; font-size:20px; color:#2ecc71; margin:12px 0; border:1px dashed #2ecc71; letter-spacing:2px; }
+  .btn-green { background:#2ecc71; color:#000; border:none; padding:13px; width:100%; border-radius:10px; font-weight:bold; margin-top:8px; cursor:pointer; }
+  .btn-blue { background:#3498db; color:#fff; border:none; padding:13px; width:100%; border-radius:10px; font-weight:bold; margin-top:8px; cursor:pointer; }
+  .btn-close { background:#333; color:#fff; border:none; padding:11px; width:100%; border-radius:10px; margin-top:10px; cursor:pointer; }
+  .friend-input { width:100%; background:#1a1a1a; border:1px solid #2a2a2a; color:#fff; padding:13px; border-radius:10px; outline:none; }
+  [hidden] { display:none !important; }
+  .tabs { display:flex; gap:8px; max-width:500px; margin:12px auto 0; padding:0 16px; }
+  .tabs button { flex:1; padding:11px; border-radius:10px; border:1px solid #2a2a2a; background:#1a1a1a; color:#aaa; font-weight:bold; }
+  .tabs button.on { background:#fff; color:#000; }
+  .field { width:100%; background:#1a1a1a; border:1px solid #2a2a2a; color:#fff; padding:14px; border-radius:10px; margin-bottom:10px; font-size:15px; }
+  .big { font-size:28px; font-weight:bold; }
+  .rank { margin-top:26px; padding:0; overflow:hidden; }
+  .row { display:flex; align-items:center; gap:12px; padding:14px 16px; }
+  .row.me { background:#222; border-left:3px solid #ffb800; }
+  .ava { width:42px; height:42px; border-radius:50%; background:#7c5cff; display:flex; align-items:center; justify-content:center; font-weight:bold; }
+  .grow { flex:1; min-width:0; overflow-wrap:anywhere; }
+  .xu { display:inline-flex; width:18px; height:18px; border-radius:50%; align-items:center; justify-content:center; flex:none; line-height:1; background:#ffc21f; border:2px solid #b45309; color:#7c3f00; font-size:11px; font-weight:900; }
+  .btn-claim { display:flex; align-items:center; justify-content:center; gap:6px; }
+  #v-event .card .desc { display:flex; align-items:center; gap:6px; }
+  .ava { flex:none; background-size:cover; background-position:center; }
+  .btn-google { width:100%; background:#fff; color:#000; border:none; padding:13px; border-radius:10px; font-weight:bold; margin-bottom:16px; }
+  #toast { position:fixed; left:16px; right:16px; bottom:24px; z-index:100; background:#fff; color:#000; padding:14px; border-radius:12px; text-align:center; font-weight:bold; box-shadow:0 8px 30px #000a; }
 </style>
-</head><body>
-<div class="header"><div class="header-left"><button class="btn-top" aria-label="Menu">☰</button><button class="btn-top" onclick="openRefModal()">🎁 Mời bạn bè</button></div><div class="coin-badge"><span class="coin-icon"><span>$</span></span><span id="balance">0</span></div></div>
-<div class="tabs"><button data-v="home" class="on">Nhận điểm</button><button data-v="event">Sự kiện</button><button data-v="account">Tài khoản</button></div>
-<div class="container" id="v-home"><h1>Nhận điểm</h1><div class="subtitle">Nhận điểm miễn phí<br>Link4m +5 xu, 2 lượt / ngày · Gtraffic +5 xu, 2 lượt / ngày · đặt lại 00:00</div>
-<div class="card"><div class="card-header"><div class="card-title">Link4M <span class="badge-rec">Đề xuất</span></div><a id="btnTaskL4M" class="btn-task" href="https://link4m.net/u7SY1B" target="_blank" rel="noopener">Làm nhiệm vụ</a></div><div class="status-done" id="statusL4M">Đăng nhập để bắt đầu</div><div class="desc">Mở link → lấy mã → nhập mã bên dưới để nhận 5 xu.</div><div class="input-row"><input class="key-input" id="inputL4M" placeholder="VQL4M-XXXXXXXX" maxlength="14" autocomplete="off"><button class="btn-claim" id="claimL4M" onclick="claimKey('l4m')">Nhận 5 xu</button></div><div class="note" id="noteL4M">Đã đủ 2 lượt hôm nay. Quay lại sau 00:00.</div></div>
-<div class="card"><div class="card-header"><div class="card-title">Gtraffic</div><a id="btnTaskGTF" class="btn-task" href="https://gtraffic.io/sIAQIrB" target="_blank" rel="noopener">Làm nhiệm vụ</a></div><div class="status-done" id="statusGTF">Đăng nhập để bắt đầu</div><div class="desc">Mở link → lấy mã → nhập mã bên dưới để nhận 5 xu.</div><div class="input-row"><input class="key-input" id="inputGTF" placeholder="VQGTF-XXXXXXXX" maxlength="14" autocomplete="off"><button class="btn-claim" id="claimGTF" onclick="claimKey('gtf')">Nhận 5 xu</button></div><div class="note" id="noteGTF">Đã đủ 2 lượt hôm nay. Quay lại sau 00:00.</div></div>
-<div class="other-links">Cách khác: <a href="#" onclick="openRefModal();return false">Mời bạn bè (+10 xu)</a></div>
-<div class="card rank"><div class="row"><b class="grow">🏆 Bảng xếp hạng</b></div><div id="leaderboard"><div class="row desc">Đang tải bảng xếp hạng...</div></div></div></div>
-<div class="container" id="v-event" hidden><div class="row" style="padding:0 0 16px"><div class="ava" id="evAva">K</div><div class="grow"><div class="card-title" id="evName">Khách</div><div class="desc" id="evMail"></div></div></div><div class="card"><div class="big" id="evNow">0</div><div class="desc"><span class="xu">$</span> xu hiện có</div></div><div class="card"><div class="big" id="evAll">0</div><div class="desc"><span class="xu">$</span> xu đã kiếm</div></div><div class="card"><div class="card-title">Kiếm xu miễn phí</div><p class="desc">Vượt link nhận 5 xu / lần. Link4M và Gtraffic mỗi loại tối đa 2 lần mỗi ngày.</p><button class="btn-task" onclick="show('home')">Đi kiếm xu</button></div></div>
-<div class="container" id="v-account" hidden><h1>Tài khoản</h1><div class="card" id="loginBox"><button type="button" class="btn-google" id="google"><b style="color:#4285f4">G</b> Tiếp tục với Google</button><p class="subtitle">Đăng nhập Google để đồng bộ số xu và bảng xếp hạng trên mọi thiết bị.</p></div><div class="card" id="outBox" hidden><p>Đang đăng nhập: <b id="accWho"></b></p><button class="btn-close" id="logout">Đăng xuất</button></div></div>
-<div class="modal" id="refModal"><div class="modal-content"><h2>🎁 Mời bạn bè nhận 10 xu</h2><p style="font-size:13px;color:#aaa">Chia sẻ mã này cho bạn bè. Khi họ nhập mã hợp lệ lần đầu, cả hai cùng nhận 10 xu.</p><div class="ref-box" id="myRefCode">Đăng nhập để tạo mã</div><button class="btn-green" onclick="copyRef()">📋 Copy mã giới thiệu</button><hr style="border-color:#2a2a2a;margin:16px 0"><p style="font-size:13px;color:#aaa;margin-bottom:8px">Nhập mã bạn bè (mỗi tài khoản chỉ được nhập một lần):</p><input type="text" class="friend-input" id="friendRefInput" placeholder="REF-XXXXXX" maxlength="10"><button class="btn-blue" onclick="applyFriendRef()">✅ Nhập mã nhận 10 xu</button><button class="btn-close" onclick="closeRefModal()">Đóng</button></div></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script type="module">
-import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js';
-import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js';
-import {getFirestore,doc,onSnapshot,collection,query,orderBy,limit} from 'https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js';
-import {getFunctions,httpsCallable} from 'https://www.gstatic.com/firebasejs/12.0.0/firebase-functions.js';
-const FIREBASE_CONFIG={apiKey:'AIzaSyBzwxeuklgaNBU91hm1X_1nymj-N3HLvRY',authDomain:'vanquang-77dbc.firebaseapp.com',projectId:'vanquang-77dbc',appId:'1:188648079269:web:0826578fe505ff8799b24c'};
-const app=initializeApp(FIREBASE_CONFIG),auth=getAuth(app),db=getFirestore(app),functions=getFunctions(app);
-const ensureProfile=httpsCallable(functions,'ensureProfile'),claimReferral=httpsCallable(functions,'claimReferral'),claimKeyReward=httpsCallable(functions,'claimKeyReward');
-let currentUser=null,profileUnsub=null,leaderUnsub=null,toastTimer=null;
-const $=id=>document.getElementById(id);
-function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',3500)}
-window.show=v=>{['home','event','account'].forEach(n=>$('v-'+n).hidden=n!==v);document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));scrollTo(0,0)};
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.v));
-window.claimKey=async(type)=>{if(!currentUser)return toast('Hãy đăng nhập Google trước khi nhận xu.');const input=$(type==='l4m'?'inputL4M':'inputGTF');const key=input.value.trim().toUpperCase();const prefix=type==='l4m'?'VQL4M-':'VQGTF-';if(!new RegExp('^'+prefix+'[A-Z0-9]{8}$').test(key))return toast('Mã không đúng định dạng. Kiểm tra lại mã bạn vừa lấy.');try{const r=await claimKeyReward({provider:type,key});input.value='';toast(r.data.message||'Nhận thành công +5 xu!')}catch(e){toast(e.message||'Không thể xác nhận mã.')}};
-window.openRefModal=()=>{$('refModal').style.display='flex'};window.closeRefModal=()=>{$('refModal').style.display='none'};
-window.copyRef=async()=>{const c=$('myRefCode').textContent;if(!currentUser||!c.startsWith('REF-'))return toast('Hãy đăng nhập trước.');try{await navigator.clipboard.writeText(c);toast('Đã sao chép mã '+c)}catch{toast('Không sao chép được, hãy nhấn giữ mã để copy.')}};
-window.applyFriendRef=async()=>{if(!currentUser)return toast('Hãy đăng nhập Google trước.');const code=$('friendRefInput').value.trim().toUpperCase();if(!/^REF-[A-Z0-9]{6}$/.test(code))return toast('Mã giới thiệu không đúng định dạng.');try{const r=await claimReferral({code});$('friendRefInput').value='';closeRefModal();toast(r.data.message||'Nhập mã thành công! +10 xu cho cả hai.')}catch(e){toast(e.message||'Không thể áp dụng mã giới thiệu.')}};
-$('google').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){toast('Đăng nhập chưa thành công: '+e.code)}};
-$('logout').onclick=()=>signOut(auth).catch(e=>toast(e.message));
-function renderProfile(p){$('balance').textContent=p.balance||0;$('evNow').textContent=p.balance||0;$('evAll').textContent=p.earned||0;$('evName').textContent=p.displayName||'Người dùng';$('accWho').textContent=p.displayName||currentUser?.email||'';$('evMail').textContent=currentUser?.email||'';$('evAva').textContent=(p.displayName||'U').charAt(0).toUpperCase();$('myRefCode').textContent=p.refCode||'Đang tạo mã...';$('loginBox').hidden=true;$('outBox').hidden=false;['l4m','gtf'].forEach(t=>{const count=p.dailyCount?.[todayKey()]?.[t]||0;const suffix=t==='l4m'?'L4M':'GTF';$('status'+suffix).textContent=count>=2?'Đã đủ 2/2 lượt hôm nay':`Đã nhận ${count}/2 lượt hôm nay`;$('note'+suffix).style.display=count>=2?'block':'none';$('btnTask'+suffix).classList.toggle('disabled',count>=2);$('input'+suffix.toUpperCase()).disabled=count>=2;$('claim'+suffix.toUpperCase()).disabled=count>=2})}
+</head>
+<body>
+<div id="toast" role="status" hidden></div>
 
-function todayKey(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
-function startLeaderboard(){if(leaderUnsub)leaderUnsub();const q=query(collection(db,'users'),orderBy('balance','desc'),limit(20));leaderUnsub=onSnapshot(q,s=>{const root=$('leaderboard');root.innerHTML='';if(s.empty){root.innerHTML='<div class="row desc">Chưa có dữ liệu.</div>';return}let i=0;s.forEach(d=>{i++;const p=d.data(),row=document.createElement('div');row.className='row'+(d.id===currentUser?.uid?' me':'');const rank=document.createElement('b');rank.textContent=i;const ava=document.createElement('div');ava.className='ava';ava.textContent=(p.displayName||'U').charAt(0).toUpperCase();const name=document.createElement('b');name.className='grow';name.textContent=p.displayName||'Người dùng';const coins=document.createElement('b');coins.textContent=(p.balance||0)+' xu';row.append(rank,ava,name,coins);root.appendChild(row)})},e=>{console.error(e);$('leaderboard').innerHTML='<div class="row desc">Không tải được bảng xếp hạng. Kiểm tra Firestore Rules.</div>'})}
-onAuthStateChanged(auth,async user=>{currentUser=user;if(profileUnsub){profileUnsub();profileUnsub=null}if(!user){$('loginBox').hidden=false;$('outBox').hidden=true;$('balance').textContent='0';$('myRefCode').textContent='Đăng nhập để tạo mã';$('leaderboard').innerHTML='<div class="row desc">Đăng nhập để xem bảng xếp hạng.</div>';if(leaderUnsub){leaderUnsub();leaderUnsub=null}['L4M','GTF'].forEach(x=>{$('status'+x).textContent='Đăng nhập để bắt đầu'});return}try{await ensureProfile();profileUnsub=onSnapshot(doc(db,'users',user.uid),snap=>{if(snap.exists())renderProfile(snap.data())});startLeaderboard();}catch(e){console.error(e);toast('Không khởi tạo được hồ sơ: '+(e.message||e))}});
-</script></body></html>
+<div class="header">
+  <div class="header-left">
+    <button class="btn-top">☰</button>
+    <button class="btn-top" onclick="openRefModal()">🎁 Mời bạn bè</button>
+  </div>
+  <div class="coin-badge">
+    <span class="coin-icon"><span>$</span></span>
+    <span id="balance">0</span>
+  </div>
+</div>
+
+<div class="tabs">
+  <button data-v="home" class="on">Nhận điểm</button>
+  <button data-v="event">Sự kiện</button>
+  <button data-v="account">Tài khoản</button>
+</div>
+
+<div class="container" id="v-home">
+  <h1>Nhận điểm</h1>
+  <div class="subtitle">
+    Nhận điểm miễn phí<br>
+    Link4m +5 xu, 2 lượt / ngày · Gtraffic +5 xu, 2 lượt / ngày · đặt lại 00:00
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Link4M <span class="badge-rec">Đề xuất</span></div>
+      <a id="btnTaskL4M" class="btn-task" href="https://link4m.net/u7SY1B" target="_blank">Làm nhiệm vụ</a>
+    </div>
+    <div class="status-done" id="statusL4M">Chưa làm hôm nay</div>
+    <div class="desc">Mở link → Vượt link lấy key → Dán key nhận xu</div>
+    <div class="note" id="noteL4M">Bạn đã làm đủ 2 lượt hôm nay. Quay lại sau 00:00.</div>
+    <div class="input-row">
+      <input type="text" class="key-input" id="inputL4M" placeholder="VQL4M-XXXXXXXX" maxlength="14">
+      <button class="btn-claim" id="claimL4M" onclick="claimKey('l4m')"><span class="xu">$</span> Nhận 5 xu</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Gtraffic</div>
+      <a id="btnTaskGTF" class="btn-task" href="https://gtraffic.io/sIAQIrB" target="_blank">Làm nhiệm vụ</a>
+    </div>
+    <div class="status-done" id="statusGTF">Chưa làm hôm nay</div>
+    <div class="desc">Mở link → Vượt link lấy key → Dán key nhận xu</div>
+    <div class="note" id="noteGTF">Bạn đã làm đủ 2 lượt hôm nay. Quay lại sau 00:00.</div>
+    <div class="input-row">
+      <input type="text" class="key-input" id="inputGTF" placeholder="VQGTF-XXXXXXXX" maxlength="14">
+      <button class="btn-claim" id="claimGTF" onclick="claimKey('gtf')"><span class="xu">$</span> Nhận 5 xu</button>
+    </div>
+  </div>
+
+  <div class="other-links">
+    Cách khác: <a href="#" onclick="openRefModal()">Mời bạn bè (+10 xu)</a>
+  </div>
+
+  <div class="card rank">
+    <div class="row"><b class="grow">🏆 Bảng xếp hạng</b></div>
+    <div id="rkList"></div>
+    <div class="row me"><b>Bạn</b><div class="ava" id="rkAva">K</div><div class="grow"><b id="rkName">Khách</b></div><div><b id="rkCoin">0</b> xu</div></div>
+    <div class="row desc" style="margin:0">Đăng nhập Google để có tên trên bảng.</div>
+  </div>
+</div>
+
+<div class="container" id="v-event" hidden>
+  <div class="row" style="padding:0 0 16px"><div class="ava" id="evAva">K</div><div class="grow"><div class="card-title" id="evName">Khách</div><div class="desc" id="evMail" style="margin:0"></div></div><button class="btn-top" id="evOut" hidden>Đăng xuất</button></div>
+  <div class="card"><div class="big" id="evNow">0</div><div class="desc"><span class="xu">$</span> xu hiện có</div></div>
+  <div class="card"><div class="big" id="evAll">0</div><div class="desc"><span class="xu">$</span> xu đã kiếm</div></div>
+  <div class="card">
+    <div class="card-title">Kiếm xu miễn phí</div>
+    <p class="desc">Vượt link nhận 5 xu / lần. Link4M và Gtraffic mỗi loại tối đa 2 lần mỗi ngày.</p>
+    <button class="btn-task" onclick="show('home')">Đi kiếm xu</button>
+  </div>
+</div>
+
+<div class="container" id="v-account" hidden>
+  <h1>Tài khoản</h1>
+  <form class="card" id="loginBox">
+    <button type="button" class="btn-google" id="google"><b style="color:#4285f4">G</b> Tiếp tục với Google</button>
+    <p class="subtitle">Tài khoản chỉ lưu trên máy này. Đừng dùng lại mật khẩu Gmail hay Facebook.</p>
+    <input class="field" id="accName" placeholder="Tên tài khoản" autocomplete="username" maxlength="20">
+    <input class="field" id="accPass" type="password" placeholder="Mật khẩu (từ 6 ký tự)" autocomplete="current-password">
+    <button class="btn-green" type="submit" value="in">Đăng nhập</button>
+    <button class="btn-blue" type="submit" value="up">Đăng ký</button>
+  </form>
+  <div class="card" id="outBox" hidden>
+    <p>Đang đăng nhập: <b id="accWho"></b></p>
+    <button class="btn-close" id="logout">Đăng xuất</button>
+  </div>
+</div>
+
+<div class="modal" id="refModal">
+  <div class="modal-content">
+    <h2>🎁 Mời bạn bè nhận 10 xu</h2>
+    <p style="font-size:13px;color:#aaa">Chia sẻ mã này cho bạn bè. Khi họ nhập mã, cả 2 đều nhận 10 xu!</p>
+    <div class="ref-box" id="myRefCode">REF-XXXXXX</div>
+    <button class="btn-green" onclick="copyRef()">📋 Copy mã giới thiệu</button>
+    <hr style="border-color:#2a2a2a; margin:16px 0;">
+    <p style="font-size:13px;color:#aaa; margin-bottom:8px">Hoặc nhập mã bạn bè để nhận 10 xu:</p>
+    <input type="text" class="friend-input" id="friendRefInput" placeholder="Nhập mã bạn bè (REF-XXXXXX)" maxlength="10">
+    <button class="btn-blue" onclick="applyFriendRef()">✅ Nhập mã nhận 10 xu</button>
+    <button class="btn-close" onclick="closeRefModal()">Đóng</button>
+  </div>
+</div>
+
+<script>
+function read(k) { try { return localStorage.getItem(k); } catch(e) { return null; } }
+let toastTimer;
+window.alert = text => {
+  const t = document.getElementById('toast');
+  t.textContent = text; t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.hidden = true, 3500);
+};
+let session = read('vq_session') || '';
+let STORAGE_KEY = session ? 'vq_user_' + session : 'vq_user';
+
+function initUser() {
+  let user = null;
+  try { user = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch(e) {}
+  if (!user) {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let refCode = 'REF-';
+    for (let i = 0; i < 6; i++) refCode += chars.charAt(Math.floor(Math.random() * chars.length));
+    user = { userId: 'U'+Date.now(), refCode, balance: 0, dailyCount: {}, usedKeys: {}, invitedBy: null };
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(user)); } catch(e) {}
+  }
+  return user;
+}
+function getUser() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || initUser(); }
+  catch(e) { return initUser(); }
+}
+function saveUser(user) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(user)); } catch(e) {}
+}
+function todayKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+}
+function getTodayCount(type) {
+  const user = getUser();
+  const today = todayKey();
+  if (!user.dailyCount[today]) user.dailyCount[today] = { l4m: 0, gtf: 0 };
+  return user.dailyCount[today][type] || 0;
+}
+function incrementTodayCount(type) {
+  const user = getUser();
+  const today = todayKey();
+  if (!user.dailyCount[today]) user.dailyCount[today] = { l4m: 0, gtf: 0 };
+  user.dailyCount[today][type]++;
+  saveUser(user);
+}
+
+function renderUI() {
+  renderExtra();
+  const user = getUser();
+  document.getElementById('balance').textContent = user.balance;
+  document.getElementById('myRefCode').textContent = user.refCode;
+
+  const l4mCount = getTodayCount('l4m');
+  if (l4mCount >= 2) {
+    document.getElementById('statusL4M').textContent = "Đã xong hôm nay";
+    document.getElementById('noteL4M').style.display = "block";
+    document.getElementById('inputL4M').disabled = true;
+    document.getElementById('claimL4M').disabled = true;
+    document.getElementById('btnTaskL4M').classList.add('disabled');
+  } else {
+    document.getElementById('statusL4M').textContent = l4mCount === 0 ? "Chưa làm hôm nay" : `Đã làm ${l4mCount}/2 lượt`;
+    document.getElementById('noteL4M').style.display = "none";
+    document.getElementById('inputL4M').disabled = false;
+    document.getElementById('claimL4M').disabled = false;
+    document.getElementById('btnTaskL4M').classList.remove('disabled');
+  }
+
+  const gtfCount = getTodayCount('gtf');
+  if (gtfCount >= 2) {
+    document.getElementById('statusGTF').textContent = "Đã xong hôm nay";
+    document.getElementById('noteGTF').style.display = "block";
+    document.getElementById('inputGTF').disabled = true;
+    document.getElementById('claimGTF').disabled = true;
+    document.getElementById('btnTaskGTF').classList.add('disabled');
+  } else {
+    document.getElementById('statusGTF').textContent = gtfCount === 0 ? "Chưa làm hôm nay" : `Đã làm ${gtfCount}/2 lượt`;
+    document.getElementById('noteGTF').style.display = "none";
+    document.getElementById('inputGTF').disabled = false;
+    document.getElementById('claimGTF').disabled = false;
+    document.getElementById('btnTaskGTF').classList.remove('disabled');
+  }
+}
+
+// Dán firebaseConfig của bạn vào đây
+const FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyBzwxeuklgaNBU91hm1X_1nymj-N3HLvRY',
+  authDomain: 'vanquang-77dbc.firebaseapp.com',
+  projectId: 'vanquang-77dbc',
+  appId: '1:188648079269:web:0826578fe505ff8799b24c'
+};
+let profile = null, fb = null, synced = null;
+
+function renderExtra() {
+  const u = getUser(), name = session.startsWith('g:') ? (profile?.name || 'Google') : (session || 'Khách'), $ = id => document.getElementById(id);
+  $('evName').textContent = $('rkName').textContent = name;
+  ['evAva','rkAva'].forEach(id => {
+    $(id).textContent = profile?.photo ? '' : name[0].toUpperCase();
+    $(id).style.backgroundImage = profile?.photo ? `url("${encodeURI(profile.photo)}")` : '';
+  });
+  $('evMail').textContent = profile?.email || '';
+  $('evOut').hidden = !session;
+  $('evNow').textContent = $('rkCoin').textContent = u.balance;
+  $('evAll').textContent = u.earned ?? u.balance;
+  $('loginBox').hidden = !!session;
+  $('outBox').hidden = !session;
+  $('accWho').textContent = session ? name : '';
+  pushRank();
+}
+
+function pushRank() {
+  if (!synced || session !== 'g:' + synced) return;
+  fb.setDoc(fb.doc(fb.db, 'leaderboard', synced), { name: String(profile.name).slice(0, 50), xu: getUser().balance })
+    .catch(() => alert('Chưa lưu được lên bảng xếp hạng.'));
+}
+function drawRank(snap) {
+  document.getElementById('rkList').replaceChildren(...snap.docs.map((d, i) => {
+    const row = document.createElement('div');
+    row.className = 'row';
+    [['b', i + 1], ['span', d.data().name], ['b', d.data().xu + ' xu']].forEach(([tag, text], k) => {
+      const el = document.createElement(tag);
+      el.textContent = text;
+      if (k === 1) el.className = 'grow';
+      row.append(el);
+    });
+    return row;
+  }));
+}
+
+function show(v) {
+  ['home','event','account'].forEach(n => document.getElementById('v-' + n).hidden = n !== v);
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  scrollTo(0, 0);
+}
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => show(b.dataset.v));
+
+function setSession(name) {
+  session = name;
+  STORAGE_KEY = name ? 'vq_user_' + name : 'vq_user';
+  try { localStorage.setItem('vq_session', name); } catch(e) {}
+  renderUI();
+}
+
+document.getElementById('loginBox').onsubmit = async e => {
+  e.preventDefault();
+  const up = e.submitter && e.submitter.value === 'up';
+  const name = document.getElementById('accName').value.trim().toLowerCase();
+  const pass = document.getElementById('accPass').value;
+  if (!/^[a-z0-9_]{3,20}$/.test(name) || pass.length < 6) { alert('Tên 3-20 ký tự (chữ không dấu, số), mật khẩu từ 6 ký tự.'); return; }
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(name + ':' + pass));
+  const hash = Array.from(new Uint8Array(bytes), x => x.toString(16).padStart(2, '0')).join('');
+  const accs = JSON.parse(read('vq_acc') || '{}');
+  if (up) {
+    if (Object.hasOwn(accs, name)) { alert('Tên này đã có người đăng ký trên máy.'); return; }
+    accs[name] = hash;
+    localStorage.setItem('vq_acc', JSON.stringify(accs));
+    const guest = read('vq_user');
+    if (guest) { localStorage.setItem('vq_user_' + name, guest); localStorage.removeItem('vq_user'); }
+  } else if (accs[name] !== hash) { alert('Sai tên tài khoản hoặc mật khẩu.'); return; }
+  e.target.reset();
+  setSession(name);
+};
+async function logout() {
+  if (fb && profile) await fb.signOut(fb.auth);
+  profile = null;
+  setSession('');
+}
+document.getElementById('logout').onclick = logout;
+document.getElementById('evOut').onclick = logout;
+
+async function startFirebase() {
+  if (!FIREBASE_CONFIG.apiKey) return;
+  const base = 'https://www.gstatic.com/firebasejs/12.0.0/';
+  const [app, a, f] = await Promise.all(['app', 'auth', 'firestore'].map(n => import(base + 'firebase-' + n + '.js')));
+  const root = app.initializeApp(FIREBASE_CONFIG);
+  fb = { ...a, ...f, auth: a.getAuth(root), db: f.getFirestore(root) };
+  f.onSnapshot(f.query(f.collection(fb.db, 'leaderboard'), f.orderBy('xu', 'desc'), f.limit(10)), drawRank,
+    () => alert('Chưa tải được bảng xếp hạng.'));
+  a.onAuthStateChanged(fb.auth, async user => {
+    synced = null;
+    if (user) {
+      profile = { name: user.displayName || user.email, email: user.email, photo: user.photoURL };
+      const id = 'g:' + user.uid, guest = read('vq_user');
+      if (guest && !read('vq_user_' + id)) { localStorage.setItem('vq_user_' + id, guest); localStorage.removeItem('vq_user'); }
+      setSession(id);
+      try {
+        const old = await fb.getDoc(fb.doc(fb.db, 'leaderboard', user.uid));
+        const me = getUser(), xu = old.exists() ? old.data().xu : 0;
+        if (xu > me.balance) { me.earned = Math.max(me.earned ?? me.balance, xu); me.balance = xu; saveUser(me); }
+        synced = user.uid;
+        renderUI();
+      } catch (e) { alert('Chưa kết nối được bảng xếp hạng.'); }
+    } else if (session.startsWith('g:')) { profile = null; setSession(''); }
+  });
+}
+startFirebase().catch(() => alert('Không tải được Firebase.'));
+
+document.getElementById('google').onclick = async () => {
+  if (!fb) { alert('Đăng nhập Google chưa sẵn sàng: cần dán firebaseConfig vào file, hoặc đợi trang tải xong.'); return; }
+  try {
+    await fb.signInWithPopup(fb.auth, new fb.GoogleAuthProvider());
+    show('event');
+  } catch (e) { alert('Đăng nhập Google không thành công: ' + e.code); }
+};
+
+function claimKey(type) {
+  const inputEl = document.getElementById(type === 'l4m' ? 'inputL4M' : 'inputGTF');
+  const key = inputEl.value.trim();
+  const prefix = type === 'l4m' ? 'VQL4M-' : 'VQGTF-';
+
+  if (!key) { alert("⚠️ Vui lòng nhập mã!"); return; }
+  if (!key.startsWith(prefix)) { alert(`❌ Sai định dạng! Phải bắt đầu bằng ${prefix}`); return; }
+  if (key.length !== 14) { alert("❌ Mã phải có 14 ký tự!"); return; }
+
+  const suffix = key.substring(prefix.length);
+  if (!/^[A-Za-z0-9]{8}$/.test(suffix)) { alert("❌ Mã chỉ chứa chữ và số!"); return; }
+
+  const user = getUser();
+  if (!user.usedKeys) user.usedKeys = {};
+  if (user.usedKeys[key]) { alert("❌ Mã này đã được sử dụng rồi!"); inputEl.value = ''; return; }
+  if (getTodayCount(type) >= 2) { alert("❌ Đã hết lượt hôm nay!"); return; }
+
+  user.usedKeys[key] = Date.now();
+  user.earned = (user.earned ?? user.balance) + 5;
+  user.balance += 5;
+  saveUser(user);
+  incrementTodayCount(type);
+
+  inputEl.value = '';
+  alert("🎉 Nhận thành công +5 xu!");
+  renderUI();
+}
+
+function openRefModal() { document.getElementById('refModal').style.display = 'flex'; }
+function closeRefModal() { document.getElementById('refModal').style.display = 'none'; }
+function copyRef() {
+  const code = getUser().refCode;
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code);
+  alert("📋 Đã copy mã: " + code);
+}
+function applyFriendRef() {
+  const input = document.getElementById('friendRefInput');
+  const code = input.value.trim().toUpperCase();
+  const user = getUser();
+  
+  if (user.invitedBy) { alert("⚠️ Bạn đã nhập mã rồi!"); return; }
+  if (code === user.refCode) { alert("❌ Không thể tự nhập mã của mình!"); return; }
+  if (!code.startsWith('REF-') || code.length !== 10) { alert("❌ Mã giới thiệu không hợp lệ!"); return; }
+  
+  user.invitedBy = code;
+  user.earned = (user.earned ?? user.balance) + 10;
+  user.balance += 10;
+  saveUser(user);
+  input.value = '';
+  alert("🎉 +10 xu! Nhập mã thành công!");
+  closeRefModal();
+  renderUI();
+}
+
+initUser();
+renderUI();
+if (location.hash === '#sukien') show('event');
+</script>
+</body>
+</html>
