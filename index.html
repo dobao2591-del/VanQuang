@@ -138,6 +138,22 @@ button:focus-visible,a:focus-visible{outline:3px solid #ffd23f;outline-offset:2p
 .payment-cancel{border:0;background:none;color:#aab5d1;padding:12px;font:700 14px Quicksand,system-ui,sans-serif}
 .payment-warning{font-size:10px;color:#e8bd72;line-height:1.4;margin-top:5px}
 
+
+/* Coin shortage popup — refreshed to match the supplied VanQuang reference */
+.market-notice{position:fixed;inset:0;z-index:50;background:rgba(2,6,23,.78);backdrop-filter:blur(8px);display:grid;place-items:center;padding:12px}
+.market-notice-box{width:100%;max-width:560px;background:linear-gradient(155deg,#111d3b 0%,#0b1228 100%);border:1.5px solid #34456d;border-radius:28px;padding:34px 25px 30px;text-align:center;box-shadow:0 22px 65px #0009}
+.notice-icon{width:92px;height:92px;margin:0 auto 25px;border-radius:24px;display:grid;place-items:center;background:#263657;border:1px solid #34456d;font-size:47px}
+.market-notice-box h2{font-size:clamp(23px,5.6vw,34px);line-height:1.2;margin:0 0 17px;color:#f5f7ff;font-weight:800}
+.market-notice-box p{font-size:clamp(14px,3.7vw,20px);color:#aab5d1;line-height:1.55;margin:0 auto;max-width:440px}
+.notice-balance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:30px 0 28px}
+.notice-balance div{min-width:0;min-height:116px;background:#192744;border:1.5px solid #34456d;border-radius:19px;padding:17px 5px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.notice-balance small{display:block;color:#aab5d1;font-size:clamp(11px,3vw,16px);line-height:1.3}
+.notice-balance b{display:block;color:#f4f6ff;font-size:clamp(25px,6vw,36px);margin-top:12px;line-height:1}
+#noticeNeed{color:#f3bd70}
+#noticeEarn{width:100%;border:0;border-radius:18px;padding:18px 12px;background:linear-gradient(100deg,#526cf4,#a16cf4);color:white;font:800 clamp(16px,4vw,22px) Quicksand,system-ui,sans-serif;box-shadow:0 8px 22px #795de94a}
+.notice-dismiss{margin-top:19px;border:0;background:none;color:#aab5d1;font:700 17px Quicksand,system-ui,sans-serif;padding:9px 18px}
+@media(max-width:380px){.market-notice-box{padding:27px 14px 23px;border-radius:23px}.notice-balance{gap:6px;margin:24px 0}.notice-balance div{min-height:96px;padding:12px 2px;border-radius:14px}.notice-balance small{font-size:10px}.notice-balance b{font-size:25px;margin-top:9px}.notice-icon{width:76px;height:76px;font-size:39px;margin-bottom:19px}}
+
 </style></head><body><header><button id="bell" aria-label="Thông báo">🔔<span id="dot"></span></button><b>VanQuang</b><button id="lang" aria-label="Đổi ngôn ngữ">🌐 VN</button><button id="moon" aria-label="Đổi giao diện sáng tối">🌙</button></header>
 <div id="note" hidden role="dialog" aria-modal="true"><div class="panel"><div class="ph"><span>🔔</span> <b>Bảng Tin Thông Báo</b><button id="close" aria-label="Đóng">✕</button></div><div class="pb"><div class="news"><h3><span>🚀</span> <span>Share mod free đã cập nhật!</span></h3><p>Bấm Free Fire để lấy link box Zalo, Telegram và TikTok.</p><small>Mới cập nhật</small></div><div class="news"><h3><span>💰</span> <span>Kiếm xu miễn phí</span></h3><p>Vào mục Kiếm Xu ở trang chủ để làm nhiệm vụ nhận xu.</p><small>Mới cập nhật</small></div><div class="news"><h3><span>🎵</span> <span>Kênh TikTok</span></h3><p>Tim và fl kênh TikTok: VanQuang🇰🇭</p><small>Mới cập nhật</small></div><div class="news"><h3><span>🎧</span> <span>Hỗ trợ</span></h3><p>Mua mod ib Zalo: 0376156030</p><small>Liên hệ admin</small></div></div></div></div>
 <main>
@@ -228,7 +244,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #ffd23f;outline-offset:2p
     <p>Bạn cần tích lũy thêm xu để mở khóa sản phẩm này.</p>
     <div class="notice-balance">
       <div><small>Xu hiện có</small><b id="noticeHave">0</b></div>
-      <div><small>Cần có</small><b>55</b></div>
+      <div><small>Cần có</small><b id="noticeRequired">55</b></div>
       <div><small>Còn thiếu</small><b id="noticeNeed">55</b></div>
     </div>
     <button type="button" id="noticeEarn">Đi kiếm xu</button>
@@ -293,6 +309,7 @@ $('redeemMachine').onclick=()=>{
   const required=activeProduct.coinPrice;
   if(balance<required){
     $('noticeHave').textContent=balance;
+    $('noticeRequired').textContent=required;
     $('noticeNeed').textContent=required-balance;
     $('marketNotice').hidden=false;
     return;
