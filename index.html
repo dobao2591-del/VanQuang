@@ -115,6 +115,29 @@ button:focus-visible,a:focus-visible{outline:3px solid #ffd23f;outline-offset:2p
 .notice-dismiss{margin-top:10px;border:0;background:none;color:#9da9c8;font:700 13px Quicksand,system-ui,sans-serif;padding:8px}
 @media(max-width:360px){.market-grid{gap:7px}.product-card{padding:5px}.product-body{padding:9px 5px}.product-desc{font-size:9px}.product-actions button{font-size:9px}}
 
+
+/* Dynamic VietQR payment screen */
+.payment-view{z-index:60;overflow-y:auto}
+.payment-panel{position:relative;width:100%;max-width:440px;max-height:94vh;overflow-y:auto;background:linear-gradient(155deg,#111d3b,#080f21);border:1px solid #34456d;border-radius:24px;padding:24px 16px;text-align:center;box-shadow:0 20px 60px #0009}
+.payment-x{position:absolute;right:12px;top:8px;background:none;border:0;color:#aab5d1;font-size:28px}
+.payment-symbol{width:66px;height:66px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:#a51d28;border:3px solid #e6b94c;color:#ffe39a;font-size:35px}
+.payment-panel h2{font-size:22px;margin-bottom:12px}
+.payment-intro{font-size:13px;color:#aab5d1}
+.payment-owner{display:block;font-size:15px;margin-top:4px}
+.payment-account{color:#aab5d1;font-size:15px;margin:5px 0 17px}
+.payment-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:17px}
+.payment-summary>div{min-width:0;background:#192744;border:1px solid #34456d;border-radius:13px;padding:10px 3px}
+.payment-summary small{display:block;color:#aab5d1;font-size:10px}
+.payment-summary b{display:block;font-size:clamp(12px,3.5vw,17px);margin-top:5px;overflow-wrap:anywhere}
+.payment-free{color:#42d39a}
+#paymentTotal{color:#f2c35f}
+.payment-qr{display:block;width:min(72%,250px);aspect-ratio:1;object-fit:contain;background:#fff;border-radius:15px;padding:8px;margin:0 auto 12px}
+.payment-hint{font-size:12px;color:#aab5d1;line-height:1.45}
+.payment-note{font-size:12px;color:#dce4ff;background:#1a2948;border:1px solid #34456d;border-radius:10px;padding:9px;margin:10px 0 14px;overflow-wrap:anywhere}
+.payment-confirm{width:100%;border:0;border-radius:13px;padding:13px;background:linear-gradient(100deg,#d91f2b,#a90f1a);color:#fff;font:700 15px Quicksand,system-ui,sans-serif}
+.payment-cancel{border:0;background:none;color:#aab5d1;padding:12px;font:700 14px Quicksand,system-ui,sans-serif}
+.payment-warning{font-size:10px;color:#e8bd72;line-height:1.4;margin-top:5px}
+
 </style></head><body><header><button id="bell" aria-label="Thông báo">🔔<span id="dot"></span></button><b>VanQuang</b><button id="lang" aria-label="Đổi ngôn ngữ">🌐 VN</button><button id="moon" aria-label="Đổi giao diện sáng tối">🌙</button></header>
 <div id="note" hidden role="dialog" aria-modal="true"><div class="panel"><div class="ph"><span>🔔</span> <b>Bảng Tin Thông Báo</b><button id="close" aria-label="Đóng">✕</button></div><div class="pb"><div class="news"><h3><span>🚀</span> <span>Share mod free đã cập nhật!</span></h3><p>Bấm Free Fire để lấy link box Zalo, Telegram và TikTok.</p><small>Mới cập nhật</small></div><div class="news"><h3><span>💰</span> <span>Kiếm xu miễn phí</span></h3><p>Vào mục Kiếm Xu ở trang chủ để làm nhiệm vụ nhận xu.</p><small>Mới cập nhật</small></div><div class="news"><h3><span>🎵</span> <span>Kênh TikTok</span></h3><p>Tim và fl kênh TikTok: VanQuang🇰🇭</p><small>Mới cập nhật</small></div><div class="news"><h3><span>🎧</span> <span>Hỗ trợ</span></h3><p>Mua mod ib Zalo: 0376156030</p><small>Liên hệ admin</small></div></div></div></div>
 <main>
@@ -152,8 +175,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #ffd23f;outline-offset:2p
     <p class="product-desc">Được chia sẻ bởi VANQUANG: cam kết an toàn và không làm ảnh hưởng, gây hại đến máy.</p>
     <div class="android-tag">Android</div>
     <div class="product-prices">
-      <div class="product-price">55 🪙</div>
-      <div class="product-price">10 VND</div>
+      <div class="product-price" id="machineCoinPrice">55 🪙</div>
+      <div class="product-price" id="machineCashPrice">10.000đ</div>
     </div>
     <div class="product-actions">
       <button type="button" id="redeemMachine">QUY ĐỔI</button>
@@ -175,6 +198,29 @@ button:focus-visible,a:focus-visible{outline:3px solid #ffd23f;outline-offset:2p
     <button class="delivery-close" id="deliveryClose" type="button">Đóng</button>
   </div>
 </div>
+
+<div id="paymentView" class="market-notice payment-view" hidden role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
+  <div class="payment-panel">
+    <button type="button" class="payment-x" id="paymentClose" aria-label="Đóng">×</button>
+    <div class="payment-symbol">▦</div>
+    <h2 id="paymentTitle">Chuyển tiền qua QR</h2>
+    <p class="payment-intro">Quét mã hoặc chuyển khoản đến tài khoản:</p>
+    <strong class="payment-owner">DO VAN QUANG · Techcombank</strong>
+    <div class="payment-account">1907 6403 9440 14</div>
+    <div class="payment-summary">
+      <div><small>Số tiền</small><b id="paymentAmount">10.000đ</b></div>
+      <div><small>Phí dịch vụ</small><b class="payment-free">Miễn phí</b></div>
+      <div><small>Tổng cộng</small><b id="paymentTotal">10.000đ</b></div>
+    </div>
+    <img id="paymentQr" class="payment-qr" alt="Mã QR chuyển khoản theo số tiền sản phẩm" />
+    <p class="payment-hint">Quét mã QR bằng ứng dụng ngân hàng. Nội dung chuyển khoản được tạo tự động.</p>
+    <div class="payment-note" id="paymentNote"></div>
+    <button type="button" class="payment-confirm" id="paymentConfirm">Tôi đã chuyển khoản</button>
+    <button type="button" class="payment-cancel" id="paymentCancel">Hủy bỏ</button>
+    <p class="payment-warning" id="paymentWarning">Đơn hàng chỉ được mở sau khi quản trị viên xác nhận đã nhận đủ tiền.</p>
+  </div>
+</div>
+
 <div id="marketNotice" class="market-notice" hidden role="dialog" aria-modal="true" aria-labelledby="marketNoticeTitle">
   <div class="market-notice-box">
     <div class="notice-icon">🪙</div>
@@ -227,28 +273,68 @@ function showDelivery(){
     $('deliveryOpen').hidden=false;
   },5000);
 }
+// Product catalog: when adding an item, set its cashPriceVnd, coinPrice and deliveryUrl here.
+const MARKET_PRODUCTS={
+  machine2027:{
+    name:'MÁY ẢO - NO ROOT',
+    cashPriceVnd:10000,
+    coinPrice:55,
+    deliveryUrl:'https://zufile.com/f/I1JdvYpFYZ'
+  }
+};
+const activeProduct=MARKET_PRODUCTS.machine2027;
+const moneyVnd=value=>new Intl.NumberFormat('vi-VN').format(value)+'đ';
+$('machineCoinPrice').textContent=activeProduct.coinPrice+' 🪙';
+$('machineCashPrice').textContent=moneyVnd(activeProduct.cashPriceVnd);
+
 $('redeemMachine').onclick=()=>{
   const {key,user}=getMarketUser();
   const balance=Number(user.balance)||0;
-  if(balance<55){
+  const required=activeProduct.coinPrice;
+  if(balance<required){
     $('noticeHave').textContent=balance;
-    $('noticeNeed').textContent=55-balance;
+    $('noticeNeed').textContent=required-balance;
     $('marketNotice').hidden=false;
     return;
   }
-  if(!confirm('Quy đổi Máy ảo - No Root với 55 xu?'))return;
-  user.balance=balance-55;
+  if(!confirm('Quy đổi '+activeProduct.name+' với '+required+' xu?'))return;
+  user.balance=balance-required;
   try{localStorage.setItem(key,JSON.stringify(user));}
   catch(e){alert('Không thể cập nhật số dư. Vui lòng thử lại.');return;}
   showXu();
+  // The link is shown only after the existing delivery progress finishes.
+  $('deliveryOpen').href=activeProduct.deliveryUrl;
   showDelivery();
 };
 $('noticeDismiss').onclick=()=>{$('marketNotice').hidden=true;};
 $('noticeEarn').onclick=()=>{$('marketNotice').hidden=true;window.location.href='kiemxu.html';};
 $('marketNotice').onclick=e=>{if(e.target===$('marketNotice'))$('marketNotice').hidden=true;};
-$('buyMachine').onclick=()=>{
-  alert('Để mua bằng chuyển khoản, hãy liên hệ Zalo 0376156030. Liên kết sẽ được mở sau khi admin xác nhận thanh toán.');
+
+function openPayment(product){
+  const amount=Number(product.cashPriceVnd)||0;
+  if(amount<=0){alert('Giá sản phẩm chưa hợp lệ.');return;}
+  const transferNote='VANQUANG '+product.name.replace(/[^a-z0-9 ]/gi,' ').trim().replace(/\s+/g,' ').toUpperCase();
+  const qrUrl='https://img.vietqr.io/image/TCB-19076403944014-compact2.png?amount='+amount+'&addInfo='+encodeURIComponent(transferNote)+'&accountName='+encodeURIComponent('DO VAN QUANG');
+  $('paymentAmount').textContent=moneyVnd(amount);
+  $('paymentTotal').textContent=moneyVnd(amount);
+  $('paymentNote').textContent='Nội dung chuyển khoản: '+transferNote;
+  $('paymentQr').src=qrUrl;
+  $('paymentConfirm').disabled=false;
+  $('paymentConfirm').textContent='Tôi đã chuyển khoản';
+  $('paymentWarning').textContent='Đơn hàng chỉ được mở sau khi quản trị viên xác nhận đã nhận đủ tiền.';
+  $('paymentView').hidden=false;
+}
+$('buyMachine').onclick=()=>openPayment(activeProduct);
+function closePayment(){$('paymentView').hidden=true;}
+$('paymentClose').onclick=closePayment;
+$('paymentCancel').onclick=closePayment;
+$('paymentView').onclick=e=>{if(e.target===$('paymentView'))closePayment();};
+$('paymentConfirm').onclick=()=>{
+  const message='Tôi đã chuyển khoản mua '+activeProduct.name+' với số tiền '+moneyVnd(activeProduct.cashPriceVnd)+'. Vui lòng kiểm tra giao dịch và xác nhận đơn hàng.';
   window.open('https://zalo.me/0376156030','_blank','noopener');
+  $('paymentConfirm').textContent='Đang chờ quản trị viên xác nhận';
+  $('paymentConfirm').disabled=true;
+  $('paymentWarning').textContent='Đã mở Zalo để gửi xác nhận. Website chưa tự kiểm tra giao dịch; vui lòng gửi ảnh biên lai cho quản trị viên.';
 };
 $('deliveryClose').onclick=()=>{
   clearTimeout(deliveryTimer);
