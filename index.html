@@ -52,6 +52,69 @@ body.light .card{border:1px solid #dde1f5}
 .games a span,.games button span{font-size:22px}
 footer{text-align:center;color:#8f98b8;padding-top:44px}
 button:focus-visible,a:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+
+/* VanQuang marketplace item */
+.product-card{display:block;background:#080f20;border:1px solid #27304d;border-radius:22px;padding:16px;margin:16px 0;color:#eef1fb;overflow:hidden}
+.product-brand{display:flex;align-items:center;justify-content:center;gap:12px;padding:22px 8px 26px;background:#000;border-radius:14px 14px 0 0}
+.product-logo{font-size:54px;line-height:1;font-weight:700;font-style:italic;color:#e52d3d;text-shadow:2px 2px 0 #690b18}
+.product-brand strong{font-size:17px;line-height:1.25}
+.product-brand small{display:block;color:#9ca3af;font-size:12px}
+.free-tag{display:inline-block;color:#35d399;border:2px solid #35d399;border-radius:18px;padding:2px 9px;font-size:12px;margin-left:5px}
+.product-body{padding:22px 14px 14px;background:linear-gradient(150deg,#0c1429,#050a18)}
+.product-body h3{font-size:clamp(23px,6vw,31px);line-height:1.12;margin-bottom:12px}
+.product-body h3 span{color:#35d399;border:2px solid #35d399;border-radius:12px;padding:2px 8px;font-size:18px;white-space:nowrap}
+.product-desc{color:#aab2c8;font-size:14px;line-height:1.6;min-height:66px}
+.android-tag{display:inline-block;margin:20px 0 30px;padding:8px 18px;border:1px solid #567c43;border-radius:13px;background:#182b19;color:#a7e58a;font-weight:700}
+.product-prices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.product-price{border:2px solid #35b98a;color:#35d399;border-radius:40px;padding:9px 5px;text-align:center;font-size:22px;font-weight:700;white-space:nowrap}
+.product-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.product-actions button{border:2px solid #ef5361;color:#ef5361;background:transparent;border-radius:40px;padding:10px 4px;font:700 16px Quicksand,system-ui,sans-serif;cursor:pointer}
+.product-actions button:disabled{opacity:.45;cursor:not-allowed}
+#deliveryView{position:fixed;inset:0;z-index:30;background:#050a18;display:flex;align-items:center;justify-content:center;padding:22px}
+.delivery-panel{width:100%;max-width:480px;background:#0a132b;border:1px solid #27304d;border-radius:22px;padding:28px 20px;text-align:center}
+.delivery-panel h2{font-size:23px;margin:0 0 12px}
+.delivery-panel p{color:#aab2c8}
+.delivery-track{height:7px;background:#1d2947;border-radius:10px;overflow:hidden;margin:24px 0 18px}
+.delivery-fill{height:100%;width:0;background:linear-gradient(90deg,#4f6ef7,#b27cff);border-radius:10px}
+.delivery-open{display:inline-block;margin-top:14px;background:#fff;color:#1b2150;text-decoration:none;border-radius:40px;padding:12px 30px;font-weight:700}
+.delivery-close{display:block;margin:18px auto 0;border:0;background:none;color:#aab2c8;font:700 14px Quicksand,system-ui,sans-serif}
+
+
+/* Compact two-tile marketplace layout */
+.market-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch;margin:12px 0 18px}
+.product-card{min-width:0;margin:0;padding:7px;border-radius:16px;display:flex;flex-direction:column}
+.product-brand{min-height:84px;padding:10px 5px;gap:7px;border-radius:10px 10px 0 0}
+.product-logo{font-size:37px}
+.product-brand strong{font-size:12px}
+.product-brand small{font-size:10px}
+.free-tag{font-size:9px;padding:1px 5px;border-width:1px;margin-left:2px}
+.product-body{padding:12px 7px 9px;display:flex;flex:1;flex-direction:column}
+.product-body h3{font-size:clamp(13px,3.4vw,17px);line-height:1.2;margin-bottom:8px}
+.product-body h3 span{font-size:10px;padding:1px 4px;border-width:1px;border-radius:7px}
+.product-desc{font-size:10px;line-height:1.45;min-height:58px}
+.android-tag{font-size:11px;margin:10px 0 14px;padding:5px 9px;border-radius:9px;align-self:flex-start}
+.product-prices{gap:5px}
+.product-price{font-size:13px;padding:6px 2px;border-width:1px}
+.product-actions{gap:5px;margin-top:7px}
+.product-actions button{font-size:10px;padding:7px 2px;border-width:1px}
+.market-contact{margin:0;min-width:0;min-height:0;padding:10px;gap:8px;border-radius:16px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.market-contact i{width:38px;height:38px;border-radius:10px;font-size:12px}
+.market-contact b{font-size:12px;line-height:1.25}
+.market-contact small{font-size:10px;overflow-wrap:anywhere}
+.market-notice{position:fixed;inset:0;z-index:50;background:#020617c9;backdrop-filter:blur(7px);display:grid;place-items:center;padding:22px}
+.market-notice-box{width:100%;max-width:340px;background:linear-gradient(155deg,#111d3b,#090f21);border:1px solid #35446d;border-radius:23px;padding:23px 18px;text-align:center;box-shadow:0 18px 55px #0008}
+.notice-icon{width:58px;height:58px;margin:0 auto 12px;border-radius:18px;display:grid;place-items:center;background:#26345a;font-size:29px}
+.market-notice-box h2{font-size:19px;margin-bottom:7px}
+.market-notice-box p{font-size:13px;color:#aab5d1;line-height:1.5}
+.notice-balance{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:18px 0}
+.notice-balance div{background:#172442;border:1px solid #2b3a60;border-radius:12px;padding:9px 3px}
+.notice-balance small{display:block;color:#aab5d1;font-size:10px}
+.notice-balance b{display:block;color:#f4f6ff;font-size:18px;margin-top:3px}
+#noticeNeed{color:#ffbd69}
+#noticeEarn{width:100%;border:0;border-radius:13px;padding:12px;background:linear-gradient(100deg,#526cf4,#a16cf4);color:white;font:700 14px Quicksand,system-ui,sans-serif}
+.notice-dismiss{margin-top:10px;border:0;background:none;color:#9da9c8;font:700 13px Quicksand,system-ui,sans-serif;padding:8px}
+@media(max-width:360px){.market-grid{gap:7px}.product-card{padding:5px}.product-body{padding:9px 5px}.product-desc{font-size:9px}.product-actions button{font-size:9px}}
+
 </style></head><body><header><button id="bell" aria-label="Thông báo">🔔<span id="dot"></span></button><b>VanQuang</b><button id="lang" aria-label="Đổi ngôn ngữ">🌐 VN</button><button id="moon" aria-label="Đổi giao diện sáng tối">🌙</button></header>
 <div id="note" hidden role="dialog" aria-modal="true"><div class="panel"><div class="ph"><span>🔔</span> <b>Bảng Tin Thông Báo</b><button id="close" aria-label="Đóng">✕</button></div><div class="pb"><div class="news"><h3><span>🚀</span> <span>Share mod free đã cập nhật!</span></h3><p>Bấm Free Fire để lấy link box Zalo, Telegram và TikTok.</p><small>Mới cập nhật</small></div><div class="news"><h3><span>💰</span> <span>Kiếm xu miễn phí</span></h3><p>Vào mục Kiếm Xu ở trang chủ để làm nhiệm vụ nhận xu.</p><small>Mới cập nhật</small></div><div class="news"><h3><span>🎵</span> <span>Kênh TikTok</span></h3><p>Tim và fl kênh TikTok: VanQuang🇰🇭</p><small>Mới cập nhật</small></div><div class="news"><h3><span>🎧</span> <span>Hỗ trợ</span></h3><p>Mua mod ib Zalo: 0376156030</p><small>Liên hệ admin</small></div></div></div></div>
 <main>
@@ -78,10 +141,54 @@ button:focus-visible,a:focus-visible{outline:3px solid #ffd23f;outline-offset:2p
 <section id="shop" hidden>
 <h2>Mua Bán</h2>
 <div class="hello"><span>Xu của bạn</span>: <b id="myXu">0</b> 💰</div>
-<div class="hello">Chưa có món nào đang bán</div>
-<a class="card" href="https://zalo.me/0376156030" target="_blank" rel="noopener"><i style="background:#0068ff">Zalo</i><span><b>Liên hệ mua mod</b><small>0376156030</small></span></a>
+<div class="market-grid">
+<article class="product-card">
+  <div class="product-brand">
+    <div class="product-logo">V</div>
+    <div><strong>MÁY ẢO 2027 <span class="free-tag">FREE</span></strong><small>by:vanquang</small></div>
+  </div>
+  <div class="product-body">
+    <h3>MÁY ẢO - NO ROOT <span>Free</span></h3>
+    <p class="product-desc">Được chia sẻ bởi VANQUANG: cam kết an toàn và không làm ảnh hưởng, gây hại đến máy.</p>
+    <div class="android-tag">Android</div>
+    <div class="product-prices">
+      <div class="product-price">55 🪙</div>
+      <div class="product-price">10 VND</div>
+    </div>
+    <div class="product-actions">
+      <button type="button" id="redeemMachine">QUY ĐỔI</button>
+      <button type="button" id="buyMachine">MUA</button>
+    </div>
+  </div>
+</article>
+<a class="card market-contact" href="https://zalo.me/0376156030" target="_blank" rel="noopener"><i style="background:#0068ff">Zalo</i><span><b>Liên hệ mua mod</b><small>0376156030</small></span></a>
+</div>
 <button class="back" id="back3">← Quay lại trang chủ</button>
 </section>
+<div id="deliveryView" hidden role="dialog" aria-modal="true" aria-labelledby="deliveryTitle">
+  <div class="delivery-panel">
+    <h2 id="deliveryTitle">Quy đổi thành công!</h2>
+    <p>Liên kết đã sẵn sàng.</p>
+    <div class="delivery-track"><div class="delivery-fill" id="deliveryFill"></div></div>
+    <p id="deliveryStatus">Đang chuẩn bị liên kết...</p>
+    <a class="delivery-open" id="deliveryOpen" href="https://zufile.com/f/I1JdvYpFYZ" target="_blank" rel="noopener" hidden>Mở liên kết</a>
+    <button class="delivery-close" id="deliveryClose" type="button">Đóng</button>
+  </div>
+</div>
+<div id="marketNotice" class="market-notice" hidden role="dialog" aria-modal="true" aria-labelledby="marketNoticeTitle">
+  <div class="market-notice-box">
+    <div class="notice-icon">🪙</div>
+    <h2 id="marketNoticeTitle">Chưa đủ xu để quy đổi</h2>
+    <p>Bạn cần tích lũy thêm xu để mở khóa sản phẩm này.</p>
+    <div class="notice-balance">
+      <div><small>Xu hiện có</small><b id="noticeHave">0</b></div>
+      <div><small>Cần có</small><b>55</b></div>
+      <div><small>Còn thiếu</small><b id="noticeNeed">55</b></div>
+    </div>
+    <button type="button" id="noticeEarn">Đi kiếm xu</button>
+    <button type="button" class="notice-dismiss" id="noticeDismiss">Để sau</button>
+  </div>
+</div>
 <footer>© VanQuang</footer>
 </main>
 
@@ -93,6 +200,61 @@ $('lq').onclick=()=>go('soon');
 $('back2').onclick=()=>go('home');
 $('back3').onclick=()=>go('home');
 const showXu=()=>{let x=0;try{const id=localStorage.getItem('vq_session');x=JSON.parse(localStorage.getItem(id?'vq_user_'+id:'vq_user'))?.balance||0}catch(e){}$('myXu').textContent=x};
+
+const getMarketUser=()=>{
+  const id=localStorage.getItem('vq_session');
+  const key=id?'vq_user_'+id:'vq_user';
+  let user={balance:0};
+  try{user=JSON.parse(localStorage.getItem(key))||user}catch(e){}
+  return {id,key,user};
+};
+let deliveryTimer=null;
+function showDelivery(){
+  $('deliveryView').hidden=false;
+  $('deliveryOpen').hidden=true;
+  $('deliveryStatus').textContent='Đang chuẩn bị liên kết...';
+  $('deliveryFill').style.transition='none';
+  $('deliveryFill').style.width='0%';
+  requestAnimationFrame(()=>{
+    requestAnimationFrame(()=>{
+      $('deliveryFill').style.transition='width 5s linear';
+      $('deliveryFill').style.width='100%';
+    });
+  });
+  clearTimeout(deliveryTimer);
+  deliveryTimer=setTimeout(()=>{
+    $('deliveryStatus').textContent='Liên kết đã sẵn sàng!';
+    $('deliveryOpen').hidden=false;
+  },5000);
+}
+$('redeemMachine').onclick=()=>{
+  const {key,user}=getMarketUser();
+  const balance=Number(user.balance)||0;
+  if(balance<55){
+    $('noticeHave').textContent=balance;
+    $('noticeNeed').textContent=55-balance;
+    $('marketNotice').hidden=false;
+    return;
+  }
+  if(!confirm('Quy đổi Máy ảo - No Root với 55 xu?'))return;
+  user.balance=balance-55;
+  try{localStorage.setItem(key,JSON.stringify(user));}
+  catch(e){alert('Không thể cập nhật số dư. Vui lòng thử lại.');return;}
+  showXu();
+  showDelivery();
+};
+$('noticeDismiss').onclick=()=>{$('marketNotice').hidden=true;};
+$('noticeEarn').onclick=()=>{$('marketNotice').hidden=true;window.location.href='kiemxu.html';};
+$('marketNotice').onclick=e=>{if(e.target===$('marketNotice'))$('marketNotice').hidden=true;};
+$('buyMachine').onclick=()=>{
+  alert('Để mua bằng chuyển khoản, hãy liên hệ Zalo 0376156030. Liên kết sẽ được mở sau khi admin xác nhận thanh toán.');
+  window.open('https://zalo.me/0376156030','_blank','noopener');
+};
+$('deliveryClose').onclick=()=>{
+  clearTimeout(deliveryTimer);
+  $('deliveryView').hidden=true;
+};
+
 $('buy').onclick=()=>{showXu();go('shop')};
 addEventListener('pageshow',showXu);
 addEventListener('storage',showXu);
